@@ -4,12 +4,21 @@
    ========================================================================== */
 
 (function (global) {
-  function getRedirectURL() {
-    try {
-      return new URL('index.html', window.location.href).href;
-    } catch {
-      return 'http://127.0.0.1:5500/index.html';
-    }
+  function getRedirectURL(targetPage = 'index.html') {
+    const allowedPages = new Set([
+      'index.html',
+      'shop.html',
+      'product.html',
+      'cart.html',
+      'wishlist.html',
+      'profile.html',
+      'checkout.html',
+      'about.html',
+      'order-success.html',
+    ]);
+    const cleanTarget = String(targetPage || 'index.html').split('?')[0].split('#')[0];
+    const safePage = allowedPages.has(cleanTarget) ? targetPage : 'index.html';
+    return new URL(safePage, window.location.origin + '/').href;
   }
 
   function getSB() {

@@ -318,21 +318,50 @@
     btn.addEventListener('click', () => processOutcome(btn.dataset.outcome));
   });
 
-  // Init
-  (async () => {
+  // Init with proper authentication guard (no silent redirect)
+  async function initCheckout() {
+    createOrderBtn.disabled = true;
+    showBox(orderFeedback, '');
+
     try {
       const user = await auth.getUser();
       if (!user) {
-        window.location.href = 'index.html';
+        addrContainer.innerHTML = `
+          <div style="text-align:left;padding:6px 0;">
+            <p style="font-size:14px;color:#24211B;margin-bottom:12px;">
+              Please sign in to continue to checkout. Your cart and wishlist will be preserved.
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a href="profile.html?next=checkout.html" class="btn-primary-navy" style="width:auto;padding:0 22px;display:inline-flex;align-items:center;">Sign In / Create Account</a>
+              <button type="button" class="btn-outline" id="retryAuthBtn" style="height:40px;padding:0 18px;">Retry</button>
+            </div>
+          </div>
+        `;
+        const retryBtn = document.getElementById('retryAuthBtn');
+        if (retryBtn) retryBtn.addEventListener('click', initCheckout);
+        renderSummary();
         return;
       }
+
       currentUser = user;
       if (db.fetchActiveProducts) await db.fetchActiveProducts();
       await store.syncFromCloud(user.id);
       renderSummary();
       await loadAddresses();
     } catch (err) {
+      addrContainer.innerHTML = `
+        <div style="padding:6px 0;">
+          <p style="font-size:14px;color:#9B2C2C;margin-bottom:10px;">
+            Unable to verify your session right now. Please check your connection and retry.
+          </p>
+          <button type="button" class="btn-outline" id="retryCheckoutBtn" style="height:38px;padding:0 18px;">Retry</button>
+        </div>
+      `;
+      const retryBtn = document.getElementById('retryCheckoutBtn');
+      if (retryBtn) retryBtn.addEventListener('click', initCheckout);
       showBox(orderFeedback, err.message || 'Unable to initialize checkout.');
     }
-  })();
+  }
+
+  initCheckout();
 })();

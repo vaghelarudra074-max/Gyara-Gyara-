@@ -3,10 +3,19 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-const ALLOWED_ORIGINS = new Set([
+const DEFAULT_ORIGINS = [
+  'https://gyara-gyara.vercel.app',
   'http://127.0.0.1:5500',
   'http://localhost:5500',
-]);
+];
+
+function getAllowedOrigins(): Set<string> {
+  const extra = (Deno.env.get('ALLOWED_ORIGINS') || '')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+  return new Set([...DEFAULT_ORIGINS, ...extra]);
+}
 
 const DEFAULT_ALLOW_HEADERS =
   'authorization, x-client-info, apikey, content-type, x-supabase-api-version, accept';
@@ -14,15 +23,13 @@ const DEFAULT_ALLOW_HEADERS =
 const VALID_METHODS = new Set(['upi', 'card', 'netbanking']);
 const VALID_OUTCOMES = new Set(['success', 'failed', 'cancelled']);
 
-function buildCorsHeaders(req: Request): Record<string, string> {
+function buildCorsHeaders(req: Request): { headers: Record<string, string>; allowed: boolean } {
   const origin = req.headers.get('origin');
-  const allowedOrigin = origin && ALLOWED_ORIGINS.has(origin)
-    ? origin
-    : 'http://127.0.0.1:5500';
+  const allowlist = getAllowedOrigins();
+  const isAllowed = !origin || allowlist.has(origin);
   const requestedHeaders = req.headers.get('access-control-request-headers');
 
-  return {
-    'Access-Control-Allow-Origin': allowedOrigin,
+  const headers: Record<string, string> = {
     'Access-Control-Allow-Headers': requestedHeaders
       ? `${DEFAULT_ALLOW_HEADERS}, ${requestedHeaders}`
       : DEFAULT_ALLOW_HEADERS,
@@ -30,6 +37,12 @@ function buildCorsHeaders(req: Request): Record<string, string> {
     'Access-Control-Max-Age': '86400',
     'Vary': 'Origin',
   };
+
+  if (origin && allowlist.has(origin)) {
+    headers['Access-Control-Allow-Origin'] = origin;
+  }
+
+  return { headers, allowed: isAllowed };
 }
 
 function jsonResponse(body: unknown, status: number, corsHeaders: Record<string, string>) {
@@ -43,11 +56,16 @@ function jsonResponse(body: unknown, status: number, corsHeaders: Record<string,
 }
 
 Deno.serve(async (req: Request) => {
-  const corsHeaders = buildCorsHeaders(req);
+  const { headers: corsHeaders, allowed } = buildCorsHeaders(req);
 
   // Handle CORS preflight before any auth or database work
   if (req.method === 'OPTIONS') {
+    if (!allowed) return new Response('Origin not allowed', { status: 403, headers: corsHeaders });
     return new Response('ok', { status: 200, headers: corsHeaders });
+  }
+
+  if (!allowed) {
+    return jsonResponse({ error: 'Origin not allowed' }, 403, corsHeaders);
   }
 
   if (req.method !== 'POST') {

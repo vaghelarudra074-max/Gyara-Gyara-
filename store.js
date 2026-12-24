@@ -48,7 +48,11 @@
   }
 
   function normalizeCustomization(c) {
-    if (!c || typeof c !== 'object') return null;
+    if (!c || typeof c !== 'object' || Array.isArray(c)) return null;
+    const hasCanvasField = Boolean(
+      c.material || c.frame || c.size || c.canvasType || c.height || c.width
+    );
+    if (!hasCanvasField) return null;
     return {
       material: String(c.material || 'Cotton Canvas').trim(),
       frame: String(c.frame || 'Natural Oak').trim(),
@@ -205,18 +209,25 @@
 
       const guestCart = getGuestCart();
       const guestWish = getGuestWishlist();
+      const failedCart = [];
+      const failedWish = [];
 
-      // Merge guest cart items without duplicates
+      // Merge guest cart items without duplicates — keep any failed item for retry
       for (const item of guestCart) {
         const existing = (cloudCart || []).find((c) => c.cartKey === item.cartKey);
         if (existing && existing.dbId) {
-          const nextQty = existing.qty + item.qty;
+          const nextQty = Math.min(99, Math.max(1, existing.qty + item.qty));
           const { error } = await sb
             .from('cart_items')
             .update({ quantity: nextQty })
             .eq('id', existing.dbId)
             .eq('user_id', user.id);
-          if (!error) existing.qty = nextQty;
+          if (error) {
+            console.error('Guest cart merge update error:', error);
+            failedCart.push(item);
+          } else {
+            existing.qty = nextQty;
+          }
         } else {
           const { error } = await sb.from('cart_items').insert({
             user_id: user.id,
@@ -224,23 +235,30 @@
             quantity: Math.min(99, Math.max(1, item.qty)),
             customization: item.customization || {},
           });
-          if (error) console.error('Guest cart merge error:', error);
+          if (error) {
+            console.error('Guest cart merge insert error:', error);
+            failedCart.push(item);
+          }
         }
       }
 
-      // Merge guest wishlist without duplicates
+      // Merge guest wishlist without duplicates — keep any failed item for retry
       for (const pid of guestWish) {
         if (!(cloudWishlist || []).includes(pid)) {
-          await sb.from('wishlist_items').insert({
+          const { error } = await sb.from('wishlist_items').insert({
             user_id: user.id,
             product_id: pid,
           });
+          if (error) {
+            console.error('Guest wishlist merge error:', error);
+            failedWish.push(pid);
+          }
         }
       }
 
-      // Clear guest storage only after successful merge
-      if (guestCart.length > 0) safeWriteJSON(KEYS.cart, []);
-      if (guestWish.length > 0) safeWriteJSON(KEYS.wishlist, []);
+      // Only remove successfully migrated items from localStorage
+      if (guestCart.length > 0) safeWriteJSON(KEYS.cart, failedCart);
+      if (guestWish.length > 0) safeWriteJSON(KEYS.wishlist, failedWish);
 
       await syncFromCloud(user.id);
     } catch {

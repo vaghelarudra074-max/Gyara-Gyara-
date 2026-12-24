@@ -1,0 +1,9 @@
+# Exclude backend source, migrations, and dev files from public static deployment
+supabase/
+.git/
+.gitignore
+.vercelignore
+.env*
+node_modules/
+*.log
+*.md
