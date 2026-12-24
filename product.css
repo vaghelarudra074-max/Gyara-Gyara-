@@ -1,3 +1,25 @@
+/* Low-stock warning directly below product price */
+.pdp-stock-warning {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #7C2D12;
+  margin: 8px 0 12px;
+}
+
+.pdp-stock-warning[hidden] {
+  display: none !important;
+}
+
+.pdp-stock-warning.is-out-of-stock {
+  color: #991B1B;
+}
+
+.pdp-stock-warning.is-unavailable {
+  color: #625D54;
+}
+
 /* ==========================================================================
    GYARA GYARA — Product Detail Page (Editorial Layout)
    ========================================================================== */

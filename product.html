@@ -66,6 +66,7 @@
         <div class="pdp-right">
           <h1 id="pdpTitle" class="pdp-title">Sandel Vase</h1>
           <p id="pdpPrice" class="pdp-price">₹5,999</p>
+          <p id="pdpStockWarning" class="pdp-stock-warning" role="status" aria-live="polite" hidden></p>
 
           <div class="pdp-specs" id="ceramicSpecs">
             <div class="pdp-spec-col">
@@ -503,9 +504,65 @@
       }
 
       let qty = 1;
+      function getRemainingLimit() {
+        const eff = store.getEffectiveLimit(product.stock);
+        const inCart = store.getProductQtyInCart(product.id);
+        return Math.max(0, eff - inCart);
+      }
+      function updateStockBadge() {
+        let badge = document.getElementById('pdpStockNotice');
+        const priceEl = document.getElementById('pdpPrice');
+        if (!badge && priceEl) {
+          badge = document.createElement('div');
+          badge.id = 'pdpStockNotice';
+          badge.style.cssText = 'font-family:Poppins,sans-serif;font-size:13.5px;font-weight:500;margin-top:6px;line-height:1.4;';
+          priceEl.insertAdjacentElement('afterend', badge);
+        }
+        if (!badge) return;
+        const st = Number(product.stock);
+        if (!Number.isFinite(st) || st >= 10) {
+          badge.hidden = true;
+          return;
+        }
+        badge.hidden = false;
+        if (st <= 0) {
+          badge.style.color = '#9B2C2C';
+          badge.textContent = 'Currently out of stock.';
+        } else if (st === 1) {
+          badge.style.color = '#9A4A12';
+          badge.textContent = 'Only 1 left in stock — order soon!';
+        } else {
+          badge.style.color = '#9A4A12';
+          badge.textContent = `Hurry! Only ${st} left in stock.`;
+        }
+
+        const addBtn = document.getElementById('pdpAddCart');
+        const buyBtn = document.getElementById('pdpBuyNow');
+        const out = st <= 0;
+        if (addBtn) addBtn.disabled = out;
+        if (buyBtn) buyBtn.disabled = out;
+      }
       function syncQty() {
+        const remaining = Math.max(1, getRemainingLimit());
+        if (qty > remaining) qty = remaining;
         document.getElementById('qtyVal').textContent = String(qty);
         document.getElementById('qtyVal2').textContent = String(qty);
+        ['qtyDec', 'qtyDec2'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.disabled = qty <= 1;
+            el.style.opacity = qty <= 1 ? '0.4' : '';
+          }
+        });
+        ['qtyInc', 'qtyInc2'].forEach((id) => {
+          const el = document.getElementById(id);
+          const atMax = qty >= getRemainingLimit();
+          if (el) {
+            el.style.opacity = atMax ? '0.4' : '';
+            el.style.cursor = atMax ? 'not-allowed' : '';
+            el.setAttribute('aria-disabled', atMax ? 'true' : 'false');
+          }
+        });
       }
       ['qtyDec', 'qtyDec2'].forEach((btnId) => {
         const btn = document.getElementById(btnId);
@@ -513,21 +570,132 @@
       });
       ['qtyInc', 'qtyInc2'].forEach((btnId) => {
         const btn = document.getElementById(btnId);
-        if (btn) btn.addEventListener('click', () => { qty += 1; syncQty(); });
+        if (btn) btn.addEventListener('click', () => {
+          const remaining = getRemainingLimit();
+          if (qty >= remaining) {
+            const eff = store.getEffectiveLimit(product.stock);
+            const inCart = store.getProductQtyInCart(product.id);
+            if (Number(product.stock) <= 0) {
+              store.showStockWarningPopup('Out of Stock', `${product.name} is currently out of stock.`);
+            } else if (eff < store.MAX_PRODUCT_QUANTITY) {
+              store.showStockWarningPopup(
+                'Limited Stock',
+                inCart > 0
+                  ? `You already have ${inCart} in your cart. Only ${remaining} more unit${remaining === 1 ? '' : 's'} of ${product.name} are available.`
+                  : `Sorry! Only ${product.stock} units of ${product.name} are currently available in stock.`
+              );
+            } else {
+              store.showStockWarningPopup(
+                'Purchase Limit Reached',
+                `You can purchase a maximum of ${store.MAX_PRODUCT_QUANTITY} units of this product.`
+              );
+            }
+            return;
+          }
+          qty += 1;
+          syncQty();
+        });
       });
 
       function addCurrent(redirect) {
         const customization = getCurrentCustomization();
-        store.addToCart(product.id, qty, customization);
+        const res = store.addToCart(product.id, qty, customization);
+        if (!res) return;
         if (redirect) {
           window.location.href = 'cart.html';
         } else {
           store.showToast(`${qty} × ${product.name} added to cart`);
+          syncQty();
         }
       }
 
       document.getElementById('pdpAddCart').addEventListener('click', () => addCurrent(false));
       document.getElementById('pdpBuyNow').addEventListener('click', () => addCurrent(true));
+
+      // Direct Supabase stock verification & warning element
+      async function updateProductStockWarning() {
+        const warning = document.getElementById('pdpStockWarning');
+        if (!warning) return;
+
+        const productId = new URLSearchParams(window.location.search).get('id');
+        warning.hidden = true;
+        warning.textContent = '';
+        warning.classList.remove('is-out-of-stock', 'is-unavailable');
+
+        const addBtn = document.getElementById('pdpAddCart');
+        const buyBtn = document.getElementById('pdpBuyNow');
+
+        if (!productId) return;
+
+        try {
+          if (!window.GyaraDB || typeof window.GyaraDB.getClient !== 'function') {
+            throw new Error('Supabase client not initialized');
+          }
+          const sb = window.GyaraDB.getClient();
+          const { data, error } = await sb
+            .from('products')
+            .select('id, name, stock, is_active')
+            .eq('id', productId)
+            .maybeSingle();
+
+          if (error) throw error;
+
+          if (!data || data.is_active !== true) {
+            warning.textContent = 'This product is currently unavailable.';
+            warning.classList.add('is-unavailable');
+            warning.hidden = false;
+            if (addBtn) addBtn.disabled = true;
+            if (buyBtn) buyBtn.disabled = true;
+            return;
+          }
+
+          const stock = Number(data.stock);
+          if (data.stock === null || !Number.isInteger(stock) || stock < 0) {
+            throw new Error('Invalid inventory value');
+          }
+
+          product.stock = stock;
+          product.is_active = true;
+
+          if (stock === 0) {
+            warning.textContent = 'Currently out of stock.';
+            warning.classList.add('is-out-of-stock');
+            warning.hidden = false;
+            if (addBtn) addBtn.disabled = true;
+            if (buyBtn) buyBtn.disabled = true;
+          } else if (stock === 1) {
+            warning.textContent = 'Hurry up! Only 1 left in stock.';
+            warning.hidden = false;
+            if (addBtn) addBtn.disabled = false;
+            if (buyBtn) buyBtn.disabled = false;
+          } else if (stock < 10) {
+            warning.textContent = `Hurry up! Only ${stock} left in stock.`;
+            warning.hidden = false;
+            if (addBtn) addBtn.disabled = false;
+            if (buyBtn) buyBtn.disabled = false;
+          } else {
+            warning.textContent = '';
+            warning.hidden = true;
+            if (addBtn) addBtn.disabled = false;
+            if (buyBtn) buyBtn.disabled = false;
+          }
+
+          syncQty();
+        } catch (err) {
+          console.error('Product stock verification failed:', err);
+          warning.textContent = 'Stock availability could not be verified.';
+          warning.classList.add('is-unavailable');
+          warning.hidden = false;
+        }
+      }
+
+      updateProductStockWarning();
+      window.addEventListener('pageshow', (event) => {
+        if (event.persisted) updateProductStockWarning();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') updateProductStockWarning();
+      });
     })();
   </script>
   <script src="navigation.js"></script>
