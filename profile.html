@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Profile — GYARA GYARA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="about.css" />
+  <link rel="stylesheet" href="profile.css" />
+</head>
+<body class="prof-body">
+
+  <!-- ===================== SOLID NAVY HEADER ===================== -->
+  <header class="site-header about-header">
+    <a href="index.html" class="hamburger-btn" aria-label="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 18 9 12 15 6" /></svg>
+    </a>
+    <nav class="nav-left">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="shop.html" class="nav-link">Shop Now</a>
+      <a href="about.html" class="nav-link">About Us</a>
+    </nav>
+    <a href="index.html" class="brand-logo" aria-label="GYARA GYARA">
+      <img src="assets/icons/logo-light.svg" alt="GYARA GYARA" class="about-header__logo" />
+    </a>
+    <div class="nav-right">
+      <a href="wishlist.html" class="icon-btn" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="icon-badge icon-badge--red" id="hdrWishBadge" hidden>0</span>
+      </a>
+      <a href="cart.html" class="icon-btn" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="icon-badge icon-badge--red" id="hdrCartBadge" hidden>0</span>
+      </a>
+      <a href="profile.html" class="icon-btn" aria-label="Profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===================== SIDEBAR + CONTENT LAYOUT ===================== -->
+  <div class="prof-shell">
+    <aside class="prof-sidebar">
+      <div class="prof-brand">GYARA<br />GYARA</div>
+      <nav class="prof-nav" aria-label="Account sections">
+        <button class="prof-tab active" data-tab="edit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Edit Profile</span>
+        </button>
+        <button class="prof-tab" data-tab="orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Order History</span>
+        </button>
+        <button class="prof-tab" data-tab="saved">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span>Saved Items</span>
+        </button>
+        <button class="prof-tab" data-tab="addresses">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Manage Addresses</span>
+        </button>
+        <button class="prof-tab" id="logoutBtn" style="color:#8A3C3C;margin-top:14px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Logout</span>
+        </button>
+      </nav>
+    </aside>
+
+    <main class="prof-main">
+      <!-- Top Row -->
+      <div class="prof-topbar">
+        <h1 class="prof-heading" id="panelTitle">Edit Profile</h1>
+        <div class="user-pill">
+          <span class="user-pill__avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          <span id="pillName">Elena Sato</span>
+        </div>
+      </div>
+
+      <!-- TAB 1: EDIT PROFILE -->
+      <form class="prof-panel" id="tab-edit">
+        <div class="prof-card">
+          <h2 class="prof-card__label">PERSONAL INFORMATION</h2>
+          <div class="prof-row-2">
+            <div class="prof-field">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" value="" placeholder="First name" required />
+            </div>
+            <div class="prof-field">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" value="" placeholder="Last name" />
+            </div>
+          </div>
+          <div class="prof-field" style="margin-top:14px;">
+            <label for="phoneInput">Phone Number</label>
+            <input type="tel" id="phoneInput" value="" placeholder="+91 98765 43210" />
+          </div>
+        </div>
+
+        <div class="prof-card">
+          <h2 class="prof-card__label">EMAIL ADDRESS</h2>
+          <div class="prof-field">
+            <label for="emailInput">Email</label>
+            <input type="email" id="emailInput" value="elena.sato@slowliving.com" />
+          </div>
+        </div>
+
+        <div class="prof-card">
+          <h2 class="prof-card__label">PASSWORD</h2>
+          <div class="prof-row-2">
+            <div class="prof-field">
+              <label for="curPass">Current Password</label>
+              <input type="password" id="curPass" placeholder="Enter current password" />
+            </div>
+            <div class="prof-field">
+              <label for="newPass">New Password</label>
+              <input type="password" id="newPass" placeholder="Enter new password" />
+            </div>
+          </div>
+        </div>
+
+        <div class="prof-actions">
+          <button type="button" class="btn-cancel" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn-save">Save changes</button>
+        </div>
+      </form>
+
+      <!-- TAB 2: ORDER HISTORY -->
+      <div class="prof-panel" id="tab-orders" hidden>
+        <div class="prof-card">
+          <h2 class="prof-card__label">RECENT ORDERS</h2>
+          <p class="prof-muted">No orders placed yet. Once you place an order, it will appear here.</p>
+          <a href="shop.html" class="btn-save" style="display:inline-flex;align-items:center;margin-top:16px">Browse Catalog</a>
+        </div>
+      </div>
+
+      <!-- TAB 3: SAVED ITEMS -->
+      <div class="prof-panel" id="tab-saved" hidden>
+        <div class="prof-card">
+          <h2 class="prof-card__label">WISHLIST</h2>
+          <p class="prof-muted" id="savedCountNote">You have 0 saved items.</p>
+          <a href="wishlist.html" class="btn-save" style="display:inline-flex;align-items:center;margin-top:16px">Open Full Wishlist</a>
+        </div>
+      </div>
+
+      <!-- TAB 4: MANAGE ADDRESSES -->
+      <div class="prof-panel" id="tab-addresses" hidden>
+        <div id="savedAddressesList" style="margin-bottom:20px;"></div>
+        <form class="prof-card" id="addressForm">
+          <h2 class="prof-card__label">ADD SHIPPING ADDRESS</h2>
+          <div class="prof-row-2">
+            <div class="prof-field">
+              <label for="addrName">Recipient Full Name</label>
+              <input type="text" id="addrName" placeholder="Full name" required />
+            </div>
+            <div class="prof-field">
+              <label for="addrPhone">Phone Number</label>
+              <input type="tel" id="addrPhone" placeholder="+91 98765 43210" required />
+            </div>
+          </div>
+          <div class="prof-field" style="margin-top:14px;">
+            <label for="addrLine1">Address Line 1</label>
+            <input type="text" id="addrLine1" placeholder="House no., building, street" required />
+          </div>
+          <div class="prof-field" style="margin-top:14px;">
+            <label for="addrLine2">Address Line 2 (Optional)</label>
+            <input type="text" id="addrLine2" placeholder="Landmark, area" />
+          </div>
+          <div class="prof-row-2" style="margin-top:14px;">
+            <div class="prof-field">
+              <label for="addrCity">City</label>
+              <input type="text" id="addrCity" placeholder="City" required />
+            </div>
+            <div class="prof-field">
+              <label for="addrState">State</label>
+              <input type="text" id="addrState" placeholder="State" required />
+            </div>
+          </div>
+          <div class="prof-row-2" style="margin-top:14px;">
+            <div class="prof-field">
+              <label for="addrPin">Pincode</label>
+              <input type="text" id="addrPin" placeholder="Pincode" required />
+            </div>
+            <div class="prof-field">
+              <label for="addrCountry">Country</label>
+              <input type="text" id="addrCountry" value="India" required />
+            </div>
+          </div>
+          <div class="prof-actions" style="margin-top:18px">
+            <button type="submit" class="btn-save" id="saveAddrBtn">Save Address</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================== BRAND LOGO BREAK + FOOTER ===================== -->
+  <section class="brand-break">
+    <img src="assets/icons/logo-dark.svg" alt="GYARA GYARA" class="brand-break__logo" />
+  </section>
+
+  <footer class="site-footer" id="footer">
+    <svg class="footer-art footer-art--left" viewBox="0 0 360 400" fill="none" preserveAspectRatio="none">
+      <g stroke="rgba(245,242,234,0.62)" stroke-width="1">
+        <path d="M0 18 Q76 18 76 94 L76 400" />
+        <path d="M0 0 Q100 0 100 76 L100 400" />
+        <path d="M24 -12 Q124 -12 124 64 L124 400" />
+        <path d="M48 -18 Q148 -18 148 56 L148 400" />
+        <path d="M72 -24 Q172 -24 172 48 L172 400" />
+      </g>
+      <g stroke="rgba(245,242,234,0.12)" stroke-width="1">
+        <path d="M204 400 L204 282 A64 64 0 0 1 332 282 L332 400" />
+        <path d="M216 400 L216 284 A52 52 0 0 1 320 284 L320 400" />
+        <path d="M228 400 L228 286 A40 40 0 0 1 308 286 L308 400" />
+        <path d="M240 400 L240 288 A28 28 0 0 1 296 288 L296 400" />
+        <path d="M252 400 L252 290 A16 16 0 0 1 284 290 L284 400" />
+      </g>
+    </svg>
+    <svg class="footer-art footer-art--right" viewBox="0 0 280 420" fill="none" aria-hidden="true">
+      <circle cx="290" cy="140" r="245" fill="rgba(255,255,255,0.32)" />
+      <g stroke="rgba(245,242,234,0.9)" stroke-width="1.4">
+        <circle cx="310" cy="185" r="305" />
+        <circle cx="310" cy="185" r="270" />
+        <circle cx="310" cy="185" r="235" />
+        <circle cx="310" cy="185" r="200" />
+        <circle cx="310" cy="185" r="165" />
+        <circle cx="310" cy="185" r="130" />
+      </g>
+    </svg>
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <h2 class="footer-heading">How can we help?<br />contact us anytime</h2>
+        <p class="footer-contact">
+          Contact us on : &nbsp;<a href="tel:+918156087656">+91 8156087656</a><br />
+          <a href="mailto:hello11.11india@gmail.com">hello11.11india@gmail.com</a>
+        </p>
+      </div>
+      <div class="footer-bottom">
+        <a href="index.html#terms" class="footer-link">Terms and Condition</a>
+        <div class="footer-social">
+          <span>Follow Us</span>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="pageToast" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="products.js"></script>
+  <script src="store.js"></script>
+  <script>
+    (function () {
+      const store = window.GyaraStore;
+      const auth = window.GyaraAuth;
+      const db = window.GyaraDB;
+      if (!store || !auth || !db) return;
+
+      store.updateHeaderBadges();
+      const wishlist = store.getWishlist();
+      const savedCountNote = document.getElementById('savedCountNote');
+      if (savedCountNote) {
+        savedCountNote.textContent = `You have ${wishlist.length} saved item${wishlist.length === 1 ? '' : 's'}.`;
+      }
+
+      const firstNameEl = document.getElementById('firstName');
+      const lastNameEl = document.getElementById('lastName');
+      const phoneEl = document.getElementById('phoneInput');
+      const emailEl = document.getElementById('emailInput');
+      const curPassEl = document.getElementById('curPass');
+      const newPassEl = document.getElementById('newPass');
+      const pillNameEl = document.getElementById('pillName');
+      const addressesListEl = document.getElementById('savedAddressesList');
+
+      let currentUser = null;
+      let savedSnapshot = { firstName: '', lastName: '', phone: '', email: '' };
+
+      function toast(msg) {
+        store.showToast(msg);
+      }
+
+      function applySnapshot(snap) {
+        if (firstNameEl) firstNameEl.value = snap.firstName || '';
+        if (lastNameEl) lastNameEl.value = snap.lastName || '';
+        if (phoneEl) phoneEl.value = snap.phone || '';
+        if (emailEl) emailEl.value = snap.email || '';
+        if (curPassEl) curPassEl.value = '';
+        if (newPassEl) newPassEl.value = '';
+        if (pillNameEl) {
+          pillNameEl.textContent = `${snap.firstName || ''} ${snap.lastName || ''}`.trim() || 'Account';
+        }
+      }
+
+      async function loadProfile() {
+        const sb = db.getClient();
+        const { data, error } = await sb
+          .from('profiles')
+          .select('id, full_name, phone')
+          .eq('id', currentUser.id)
+          .maybeSingle();
+
+        let fullName = '';
+        let phone = '';
+
+        if (!error && data) {
+          fullName = data.full_name || '';
+          phone = data.phone || '';
+        } else {
+          fullName = auth.getDisplayName(currentUser) || '';
+          if (fullName) {
+            await sb.from('profiles').upsert({
+              id: currentUser.id,
+              full_name: fullName,
+              phone: '',
+            }, { onConflict: 'id' });
+          }
+        }
+
+        const parts = fullName.trim().split(/\s+/).filter(Boolean);
+        savedSnapshot = {
+          firstName: parts[0] || '',
+          lastName: parts.slice(1).join(' ') || '',
+          phone,
+          email: currentUser.email || '',
+        };
+        applySnapshot(savedSnapshot);
+      }
+
+      async function loadAddresses() {
+        if (!addressesListEl || !currentUser) return;
+        const sb = db.getClient();
+        const { data, error } = await sb
+          .from('addresses')
+          .select('id, full_name, phone, address_line1, address_line2, city, state, pincode, country, is_default')
+          .eq('user_id', currentUser.id)
+          .order('is_default', { ascending: false })
+          .order('created_at', { ascending: false });
+
+        if (error) {
+          addressesListEl.innerHTML = '<div class="prof-card"><p class="prof-muted">Unable to load saved addresses.</p></div>';
+          return;
+        }
+
+        if (!data || data.length === 0) {
+          addressesListEl.innerHTML = '<div class="prof-card"><p class="prof-muted">No shipping addresses saved yet.</p></div>';
+          return;
+        }
+
+        addressesListEl.innerHTML = data.map((a) => `
+          <div class="prof-card" style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
+            <div>
+              <strong style="font-size:14px;">${a.full_name}</strong>
+              ${a.is_default ? '<span style="margin-left:8px;font-size:11px;padding:2px 8px;border-radius:999px;background:#16273B;color:#FFF;">Default</span>' : ''}
+              <p class="prof-muted" style="margin-top:4px;line-height:1.5;">
+                ${a.address_line1}${a.address_line2 ? ', ' + a.address_line2 : ''}<br />
+                ${a.city}, ${a.state} – ${a.pincode}, ${a.country || 'India'}<br />
+                Phone: ${a.phone}
+              </p>
+            </div>
+            <div style="display:flex;gap:8px;flex-shrink:0;">
+              ${!a.is_default ? `<button type="button" class="btn-cancel" data-set-default="${a.id}" style="height:32px;padding:0 10px;font-size:12px;">Set Default</button>` : ''}
+              <button type="button" class="btn-cancel" data-del-addr="${a.id}" style="height:32px;padding:0 10px;font-size:12px;color:#8A3C3C;border-color:#8A3C3C;">Delete</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      if (addressesListEl) {
+        addressesListEl.addEventListener('click', async (e) => {
+          const del = e.target.closest('[data-del-addr]');
+          const def = e.target.closest('[data-set-default]');
+          const sb = db.getClient();
+
+          if (del) {
+            const { error } = await sb.from('addresses').delete().eq('id', del.dataset.delAddr).eq('user_id', currentUser.id);
+            if (error) { toast(error.message); return; }
+            toast('Address deleted');
+            loadAddresses();
+          } else if (def) {
+            await sb.from('addresses').update({ is_default: false }).eq('user_id', currentUser.id);
+            const { error } = await sb.from('addresses').update({ is_default: true }).eq('id', def.dataset.setDefault).eq('user_id', currentUser.id);
+            if (error) { toast(error.message); return; }
+            toast('Default address updated');
+            loadAddresses();
+          }
+        });
+      }
+
+      const titles = {
+        edit: 'Edit Profile',
+        orders: 'Order History',
+        saved: 'Saved Items',
+        addresses: 'Manage Addresses',
+      };
+
+      document.querySelectorAll('.prof-tab[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.prof-tab[data-tab]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const key = btn.dataset.tab;
+          const titleEl = document.getElementById('panelTitle');
+          if (titleEl && titles[key]) titleEl.textContent = titles[key];
+          document.querySelectorAll('.prof-panel').forEach((p) => { p.hidden = true; });
+          const panel = document.getElementById(`tab-${key}`);
+          if (panel) panel.hidden = false;
+        });
+      });
+
+      const editForm = document.getElementById('tab-edit');
+      if (editForm) {
+        editForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!currentUser) {
+            toast('Please sign in first.');
+            return;
+          }
+          const first = firstNameEl.value.trim();
+          const last = lastNameEl.value.trim();
+          const phone = phoneEl.value.trim();
+          const newEmail = emailEl.value.trim();
+          const newPass = newPassEl ? newPassEl.value : '';
+
+          if (!first || !newEmail) {
+            toast('First name and email are required.');
+            return;
+          }
+
+          const sb = db.getClient();
+          const { error: profErr } = await sb.from('profiles').upsert({
+            id: currentUser.id,
+            full_name: `${first} ${last}`.trim(),
+            phone,
+          }, { onConflict: 'id' });
+
+          if (profErr) {
+            toast(profErr.message || 'Unable to save profile.');
+            return;
+          }
+
+          let message = 'Profile saved successfully';
+          if (newEmail !== currentUser.email) {
+            const { error: emailErr } = await sb.auth.updateUser({ email: newEmail });
+            if (emailErr) {
+              toast(emailErr.message);
+              return;
+            }
+            message = 'Profile saved. Please confirm your new email address.';
+          }
+
+          if (newPass) {
+            if (newPass.length < 6) {
+              toast('New password must be at least 6 characters.');
+              return;
+            }
+            const { error: passErr } = await auth.updatePassword(newPass);
+            if (passErr) {
+              toast(passErr.message);
+              return;
+            }
+            message = 'Profile and password updated.';
+          }
+
+          savedSnapshot = { firstName: first, lastName: last, phone, email: newEmail };
+          applySnapshot(savedSnapshot);
+          toast(message);
+        });
+      }
+
+      const cancelBtn = document.getElementById('cancelBtn');
+      if (cancelBtn) {
+        cancelBtn.addEventListener('click', () => {
+          applySnapshot(savedSnapshot);
+          toast('Changes discarded');
+        });
+      }
+
+      const addressForm = document.getElementById('addressForm');
+      if (addressForm) {
+        addressForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!currentUser) {
+            toast('Please sign in first.');
+            return;
+          }
+          const sb = db.getClient();
+          const payload = {
+            user_id: currentUser.id,
+            full_name: document.getElementById('addrName').value.trim(),
+            phone: document.getElementById('addrPhone').value.trim(),
+            address_line1: document.getElementById('addrLine1').value.trim(),
+            address_line2: document.getElementById('addrLine2').value.trim(),
+            city: document.getElementById('addrCity').value.trim(),
+            state: document.getElementById('addrState').value.trim(),
+            pincode: document.getElementById('addrPin').value.trim(),
+            country: document.getElementById('addrCountry').value.trim() || 'India',
+            is_default: false,
+          };
+
+          const { error } = await sb.from('addresses').insert(payload);
+          if (error) {
+            toast(error.message || 'Unable to save address.');
+            return;
+          }
+          addressForm.reset();
+          document.getElementById('addrCountry').value = 'India';
+          toast('Shipping address saved');
+          loadAddresses();
+        });
+      }
+
+      const logoutBtn = document.getElementById('logoutBtn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', async () => {
+          try {
+            await auth.signOut();
+            window.location.href = 'index.html';
+          } catch (err) {
+            toast(err.message || 'Unable to log out.');
+          }
+        });
+      }
+
+      // Initialize authenticated session
+      (async () => {
+        try {
+          const user = await auth.getUser();
+          if (!user) {
+            window.location.href = 'index.html';
+            return;
+          }
+          currentUser = user;
+          await Promise.all([loadProfile(), loadAddresses()]);
+        } catch {
+          window.location.href = 'index.html';
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>

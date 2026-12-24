@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed — GYARA GYARA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="about.css" />
+  <link rel="stylesheet" href="checkout.css" />
+</head>
+<body class="co-body">
+
+  <header class="site-header about-header">
+    <a href="index.html" class="hamburger-btn" aria-label="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 18 9 12 15 6" /></svg>
+    </a>
+    <nav class="nav-left">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="shop.html" class="nav-link">Shop Now</a>
+      <a href="about.html" class="nav-link">About Us</a>
+    </nav>
+    <a href="index.html" class="brand-logo" aria-label="GYARA GYARA">
+      <img src="assets/icons/logo-light.svg" alt="GYARA GYARA" class="about-header__logo" />
+    </a>
+    <div class="nav-right">
+      <a href="wishlist.html" class="icon-btn" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </a>
+      <a href="cart.html" class="icon-btn" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      </a>
+      <a href="profile.html" class="icon-btn" aria-label="Profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="co-main" style="max-width:720px;text-align:center;">
+    <div class="co-card" id="osCard">
+      <div id="osIcon" style="width:64px;height:64px;border-radius:50%;background:#16273B;color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:28px;">…</div>
+      <span class="test-badge" id="osBadge">VERIFYING ORDER</span>
+      <h1 class="co-title" id="osTitle" style="margin:14px 0 8px;">Verifying your order…</h1>
+      <p id="osSubtitle" style="font-size:15px;color:#4A443B;margin-bottom:24px;">
+        Confirming order details securely with the server.
+      </p>
+
+      <div id="osDetails" hidden style="text-align:left;background:#FCF6E8;border:1px solid #B9B1A3;border-radius:8px;padding:18px 22px;margin-bottom:20px;font-family:'Poppins',sans-serif;font-size:13.5px;line-height:2;">
+        <div><strong>Order ID:</strong> <span id="osOrderId">—</span></div>
+        <div><strong>Order Date:</strong> <span id="osDate">—</span></div>
+        <div><strong>Transaction ID:</strong> <span id="osTxId">—</span></div>
+        <div><strong>Payment Method:</strong> <span id="osMethod">—</span></div>
+        <div><strong>Total Paid:</strong> <span id="osAmount">—</span></div>
+        <div><strong>Payment Status:</strong> <span id="osPayStatus">—</span></div>
+        <div><strong>Order Status:</strong> <span id="osOrderStatus">—</span></div>
+      </div>
+
+      <div id="osItems" hidden style="text-align:left;background:#FCF6E8;border:1px solid #B9B1A3;border-radius:8px;padding:14px 22px;margin-bottom:24px;font-family:'Poppins',sans-serif;font-size:13px;"></div>
+
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="profile.html" class="btn-primary-navy" style="width:auto;padding:0 28px;display:inline-flex;align-items:center;">View Profile</a>
+        <a href="shop.html" class="btn-outline" style="height:40px;padding:0 28px;display:inline-flex;align-items:center;">Continue Shopping</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    (async function () {
+      const icon = document.getElementById('osIcon');
+      const badge = document.getElementById('osBadge');
+      const title = document.getElementById('osTitle');
+      const subtitle = document.getElementById('osSubtitle');
+      const details = document.getElementById('osDetails');
+      const itemsBox = document.getElementById('osItems');
+
+      function showError(msg) {
+        icon.textContent = '!';
+        icon.style.background = '#9A2E2E';
+        badge.textContent = 'VERIFICATION FAILED';
+        title.textContent = 'Order Not Confirmed';
+        subtitle.textContent = msg;
+        details.hidden = true;
+        itemsBox.hidden = true;
+      }
+
+      const formatINR = (paise) => {
+        const n = Number(paise);
+        if (!Number.isFinite(n) || n < 0) return '—';
+        return '₹' + (n / 100).toLocaleString('en-IN');
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const orderId = (params.get('order_id') || '').trim();
+      if (!orderId) {
+        showError('No order ID was provided. Please check your order history in your profile.');
+        return;
+      }
+
+      try {
+        const db = window.GyaraDB;
+        const auth = window.GyaraAuth;
+        if (!db || !auth) {
+          showError('Unable to connect to the verification service. Please refresh the page.');
+          return;
+        }
+
+        const user = await auth.getUser();
+        if (!user) {
+          showError('Please sign in to view your confirmed order.');
+          return;
+        }
+
+        const sb = db.getClient();
+
+        // Fetch order owned by the authenticated user
+        const { data: order, error: orderErr } = await sb
+          .from('orders')
+          .select('id, user_id, total_paise, currency, payment_status, order_status, is_test, paid_at, created_at')
+          .eq('id', orderId)
+          .eq('user_id', user.id)
+          .maybeSingle();
+
+        if (orderErr || !order) {
+          showError('Order not found or you do not have permission to view it.');
+          return;
+        }
+
+        if (!order.is_test || order.payment_status !== 'paid' || order.order_status !== 'confirmed') {
+          showError('This order has not been paid and confirmed as a simulated test order.');
+          return;
+        }
+
+        // Verify a matching successful mock transaction exists
+        const { data: payment, error: payErr } = await sb
+          .from('mock_payments')
+          .select('transaction_id, payment_method, amount_paise, status, created_at')
+          .eq('order_id', order.id)
+          .eq('status', 'success')
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .maybeSingle();
+
+        if (payErr || !payment) {
+          showError('No verified successful mock transaction was found for this order.');
+          return;
+        }
+
+        // Fetch purchased line items
+        const { data: orderItems } = await sb
+          .from('order_items')
+          .select('product_name, quantity, unit_price_paise, total_paise')
+          .eq('order_id', order.id);
+
+        icon.textContent = '✓';
+        icon.style.background = '#1E6045';
+        badge.textContent = 'SIMULATED TEST ORDER';
+        title.textContent = 'Order Confirmed';
+        subtitle.textContent = 'This is a simulated transaction for development purposes. No real money was transferred.';
+
+        document.getElementById('osOrderId').textContent = order.id;
+        document.getElementById('osDate').textContent = new Date(order.paid_at || order.created_at).toLocaleString('en-IN');
+        document.getElementById('osTxId').textContent = payment.transaction_id;
+        document.getElementById('osMethod').textContent = (payment.payment_method || '—').toUpperCase();
+        document.getElementById('osAmount').textContent = formatINR(payment.amount_paise || order.total_paise);
+        document.getElementById('osPayStatus').textContent = `${order.payment_status} (simulated)`;
+        document.getElementById('osOrderStatus').textContent = `${order.order_status} (test)`;
+        details.hidden = false;
+
+        if (Array.isArray(orderItems) && orderItems.length > 0) {
+          const rows = orderItems.map((it) => {
+            const safeName = String(it.product_name || 'Item')
+              .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const linePaise = Number(it.total_paise) || (Number(it.unit_price_paise) * Number(it.quantity));
+            return `<div style="display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid rgba(185,177,163,0.4);">
+              <span>${safeName} × ${Number(it.quantity)}</span>
+              <strong>${formatINR(linePaise)}</strong>
+            </div>`;
+          }).join('');
+          itemsBox.innerHTML = `<div style="font-weight:600;margin-bottom:6px;">Items</div>${rows}`;
+          itemsBox.hidden = false;
+        }
+      } catch (err) {
+        showError('An unexpected error occurred while verifying your order. Please try again.');
+      }
+    })();
+  </script>
+</body>
+</html>

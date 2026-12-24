@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — GYARA GYARA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="about.css" />
+  <link rel="stylesheet" href="product.css" />
+</head>
+<body class="pdp-body">
+
+  <!-- ===================== SOLID NAVY HEADER ===================== -->
+  <header class="site-header about-header">
+    <a href="shop.html" class="hamburger-btn" aria-label="Back to Shop">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 18 9 12 15 6" /></svg>
+    </a>
+    <nav class="nav-left">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="shop.html" class="nav-link">Shop Now</a>
+      <a href="about.html" class="nav-link">About Us</a>
+    </nav>
+    <a href="index.html" class="brand-logo" aria-label="GYARA GYARA">
+      <img src="assets/icons/logo-light.svg" alt="GYARA GYARA" class="about-header__logo" />
+    </a>
+    <div class="nav-right">
+      <a href="wishlist.html" class="icon-btn" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="icon-badge icon-badge--red" id="hdrWishBadge" hidden>0</span>
+      </a>
+      <a href="cart.html" class="icon-btn" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="icon-badge icon-badge--red" id="hdrCartBadge" hidden>0</span>
+      </a>
+      <a href="profile.html" class="icon-btn" aria-label="Profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===================== PRODUCT TOP SECTION ===================== -->
+  <section class="pdp-top">
+    <div class="pdp-container">
+      <div class="pdp-hero-grid">
+        <!-- Left Photo + Description -->
+        <div class="pdp-left">
+          <div class="pdp-main-img-wrap" id="pdpStage">
+            <button type="button" class="pdp-slide-btn pdp-slide-btn--prev" id="pdpPrev" aria-label="Previous angle">&#8249;</button>
+            <img id="pdpImg" src="" alt="" class="pdp-main-img" />
+            <button type="button" class="pdp-slide-btn pdp-slide-btn--next" id="pdpNext" aria-label="Next angle">&#8250;</button>
+          </div>
+          <div class="pdp-thumbs" id="pdpThumbs" role="tablist" aria-label="Product image views">
+            <!-- Populated dynamically with Front, Left, Right, Top/Detail views -->
+          </div>
+          <div class="pdp-desc-block">
+            <h2 class="pdp-desc-title">Description</h2>
+            <p id="pdpDesc" class="pdp-desc-text"></p>
+            <hr class="pdp-thin-line" />
+          </div>
+        </div>
+
+        <!-- Right Title, Price, Specs, Actions -->
+        <div class="pdp-right">
+          <h1 id="pdpTitle" class="pdp-title">Sandel Vase</h1>
+          <p id="pdpPrice" class="pdp-price">₹5,999</p>
+
+          <div class="pdp-specs" id="ceramicSpecs">
+            <div class="pdp-spec-col">
+              <div class="pdp-spec-row"><span>Material</span><strong id="specMaterial">Stoneware</strong></div>
+              <div class="pdp-spec-row"><span>Color</span><strong id="specColor">Brown</strong></div>
+              <div class="pdp-spec-row"><span>Texture</span><strong id="specTexture">Handcrafted</strong></div>
+            </div>
+            <div class="pdp-spec-col pdp-spec-col--border">
+              <div class="pdp-spec-row"><span>Length</span><strong id="specLength">14cm</strong></div>
+              <div class="pdp-spec-row"><span>Width</span><strong id="specWidth">10cm</strong></div>
+              <div class="pdp-spec-row"><span>Height</span><strong id="specHeight">22cm</strong></div>
+            </div>
+          </div>
+
+          <!-- Canvas Customizer (shown only on Canvas / Art Print products) -->
+          <div class="canvas-customizer" id="canvasCustomizer" hidden>
+            <div class="cc-row">
+              <label for="ccMaterial">Paper material:</label>
+              <select id="ccMaterial">
+                <option value="Cotton Canvas">Cotton Canvas</option>
+                <option value="Linen Canvas">Linen Canvas</option>
+                <option value="Archival Matte Paper">Archival Matte Paper</option>
+                <option value="Wood Finish">Wood Finish</option>
+              </select>
+            </div>
+            <div class="cc-row">
+              <label for="ccFrame">Frame:</label>
+              <select id="ccFrame">
+                <option value="Natural Oak">Natural Oak</option>
+                <option value="Black">Black</option>
+                <option value="Walnut">Walnut</option>
+                <option value="No Frame">No Frame</option>
+              </select>
+            </div>
+            <div class="cc-row">
+              <label for="ccSize">Paper Size:</label>
+              <select id="ccSize">
+                <option value="12">12 inch</option>
+                <option value="18">18 inch</option>
+                <option value="22" selected>22 inch</option>
+                <option value="24">24 inch</option>
+                <option value="30">30 inch</option>
+              </select>
+            </div>
+            <div class="cc-row">
+              <label for="ccType">Canvas type:</label>
+              <select id="ccType">
+                <option value="Stretched canvas">Stretched canvas</option>
+                <option value="Rolled canvas">Rolled canvas</option>
+                <option value="Framed print">Framed print</option>
+              </select>
+            </div>
+
+            <div class="cc-pills">
+              <a href="#specialityPaper" class="cc-pill">Speciality Paper</a>
+              <span class="cc-divider" aria-hidden="true"></span>
+              <a href="#customSize" class="cc-pill">Custom Size</a>
+            </div>
+          </div>
+
+          <div class="pdp-action-row">
+            <button class="pdp-btn" id="pdpAddCart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <span>Add to Cart</span>
+            </button>
+            <div class="pdp-stepper">
+              <button type="button" id="qtyDec" aria-label="Decrease">−</button>
+              <span id="qtyVal">1</span>
+              <button type="button" id="qtyInc" aria-label="Increase">+</button>
+            </div>
+          </div>
+
+          <div class="pdp-action-row">
+            <button class="pdp-btn pdp-btn--buy" id="pdpBuyNow">
+              <span>Buy Now</span>
+            </button>
+            <div class="pdp-stepper">
+              <button type="button" id="qtyDec2" aria-label="Decrease">−</button>
+              <span id="qtyVal2">1</span>
+              <button type="button" id="qtyInc2" aria-label="Increase">+</button>
+            </div>
+          </div>
+
+          <a href="#about-product" class="pdp-scroll-down" aria-label="Scroll to About the product">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CANVAS EXTRA CARDS (shown on Canvas products) ===================== -->
+  <section class="canvas-extras" id="canvasExtras" hidden>
+    <div class="pdp-container">
+      <div class="extra-card" id="specialityPaper">
+        <div class="extra-card__head">
+          <h3>Speciality Paper</h3>
+          <a href="https://wa.me/918156087656" target="_blank" rel="noopener noreferrer" class="wa-icon" aria-label="Chat on WhatsApp">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#4CA64C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+          </a>
+        </div>
+        <p class="extra-card__text">
+          Choose museum-grade archival cotton, textured plaster, or linen paper finishes crafted to preserve rich pigments and natural brushwork for decades.
+        </p>
+        <div class="extra-card__foot">
+          <a href="https://wa.me/918156087656" target="_blank" rel="noopener noreferrer" class="extra-link">Send your enquiry</a>
+        </div>
+      </div>
+
+      <div class="extra-card extra-card--size" id="customSize">
+        <h3>Custom Size</h3>
+        <div class="cs-controls">
+          <label class="cs-field">
+            <span>Height:</span>
+            <select id="csHeight">
+              <option>12 Inches</option>
+              <option>16 Inches</option>
+              <option>18 Inches</option>
+              <option selected>22 Inches</option>
+              <option>24 Inches</option>
+            </select>
+          </label>
+          <label class="cs-field">
+            <span>Width:</span>
+            <select id="csWidth">
+              <option>12 Inches</option>
+              <option>16 Inches</option>
+              <option>18 Inches</option>
+              <option selected>22 Inches</option>
+              <option>24 Inches</option>
+            </select>
+          </label>
+        </div>
+        <p class="cs-note">
+          Shorter size cannot be more than 22 inches<br />
+          All sizes available in stretched canvas except A1 size
+        </p>
+        <svg class="cs-frame-art" viewBox="0 0 220 140" fill="none" stroke="#161410" stroke-width="1.2" aria-hidden="true">
+          <polygon points="18,34 196,12 210,108 32,130" />
+          <polygon points="28,42 188,22 200,100 40,120" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT THE PRODUCT ===================== -->
+  <section class="pdp-about" id="about-product">
+    <div class="pdp-container">
+      <h2 class="pdp-section-title">About the product</h2>
+
+      <div class="pdp-about-grid">
+        <div class="pdp-about-photo">
+          <img id="pdpAboutImg" src="" alt="Product texture detail" loading="lazy" />
+          <div class="pdp-texture-tag">Tactile Texture</div>
+        </div>
+        <div class="pdp-about-side">
+          <img src="assets/images/art-japandi.png" alt="" class="pdp-about-art" aria-hidden="true" />
+          <div class="pdp-callout">
+            Finished to a smooth lustre that highlights the unique knots and “fingerprints” of the handcrafted piece.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BREATHING SPACE ===================== -->
+  <section class="pdp-breathing">
+    <div class="pdp-container">
+      <h2 class="pdp-section-title">Breathing Space</h2>
+
+      <div class="pdp-wide-photo">
+        <img id="pdpWideImg" src="" alt="Interior styling" loading="lazy" />
+      </div>
+
+      <div class="pdp-stagger-row">
+        <div class="pdp-stagger-photo">
+          <img id="pdpStagger1" src="" alt="Styled ceramic vase" loading="lazy" />
+        </div>
+        <div class="pdp-corner-frame pdp-corner-frame--tr" aria-hidden="true"></div>
+      </div>
+
+      <div class="pdp-stagger-row pdp-stagger-row--alt">
+        <div class="pdp-corner-frame pdp-corner-frame--tl" aria-hidden="true"></div>
+        <div class="pdp-stagger-photo">
+          <img id="pdpStagger2" src="" alt="Minimalist corner decor" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="pdp-stagger-row pdp-stagger-row--bottom">
+        <div class="pdp-stagger-photo pdp-stagger-photo--wrapped">
+          <img id="pdpStagger3" src="" alt="Close-up handmade texture" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BRAND LOGO BREAK + FOOTER ===================== -->
+  <section class="brand-break">
+    <img src="assets/icons/logo-dark.svg" alt="GYARA GYARA" class="brand-break__logo" />
+  </section>
+
+  <footer class="site-footer" id="footer">
+    <svg class="footer-art footer-art--left" viewBox="0 0 360 400" fill="none" preserveAspectRatio="none">
+      <g stroke="rgba(245,242,234,0.62)" stroke-width="1">
+        <path d="M0 18 Q76 18 76 94 L76 400" />
+        <path d="M0 0 Q100 0 100 76 L100 400" />
+        <path d="M24 -12 Q124 -12 124 64 L124 400" />
+        <path d="M48 -18 Q148 -18 148 56 L148 400" />
+        <path d="M72 -24 Q172 -24 172 48 L172 400" />
+      </g>
+      <g stroke="rgba(245,242,234,0.12)" stroke-width="1">
+        <path d="M204 400 L204 282 A64 64 0 0 1 332 282 L332 400" />
+        <path d="M216 400 L216 284 A52 52 0 0 1 320 284 L320 400" />
+        <path d="M228 400 L228 286 A40 40 0 0 1 308 286 L308 400" />
+        <path d="M240 400 L240 288 A28 28 0 0 1 296 288 L296 400" />
+        <path d="M252 400 L252 290 A16 16 0 0 1 284 290 L284 400" />
+      </g>
+    </svg>
+    <svg class="footer-art footer-art--right" viewBox="0 0 280 420" fill="none" aria-hidden="true">
+      <circle cx="290" cy="140" r="245" fill="rgba(255,255,255,0.32)" />
+      <g stroke="rgba(245,242,234,0.9)" stroke-width="1.4">
+        <circle cx="310" cy="185" r="305" />
+        <circle cx="310" cy="185" r="270" />
+        <circle cx="310" cy="185" r="235" />
+        <circle cx="310" cy="185" r="200" />
+        <circle cx="310" cy="185" r="165" />
+        <circle cx="310" cy="185" r="130" />
+      </g>
+    </svg>
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <h2 class="footer-heading">How can we help?<br />contact us anytime</h2>
+        <p class="footer-contact">
+          Contact us on : &nbsp;<a href="tel:+918156087656">+91 8156087656</a><br />
+          <a href="mailto:hello11.11india@gmail.com">hello11.11india@gmail.com</a>
+        </p>
+      </div>
+      <div class="footer-bottom">
+        <a href="index.html#terms" class="footer-link">Terms and Condition</a>
+        <div class="footer-social">
+          <span>Follow Us</span>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="pageToast" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="products.js"></script>
+  <script src="store.js"></script>
+  <script>
+    (function () {
+      const catalogAPI = window.GyaraCatalog;
+      const store = window.GyaraStore;
+      if (!catalogAPI || !store) return;
+
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const product = id ? catalogAPI.getProductById(id) : null;
+
+      store.updateHeaderBadges();
+
+      if (!product) {
+        document.title = 'Product Not Found — GYARA GYARA';
+        const top = document.querySelector('.pdp-top .pdp-container');
+        if (top) {
+          top.innerHTML = `
+            <div style="text-align:center;padding:96px 24px;">
+              <h1 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:40px;margin-bottom:12px;">Product Not Found</h1>
+              <p style="color:#625D54;margin-bottom:24px;">The product you are looking for does not exist or may have been moved.</p>
+              <a href="shop.html" class="pdp-btn" style="padding:0 28px;display:inline-flex;">Back to Shop Now</a>
+            </div>
+          `;
+        }
+        const about = document.querySelector('.pdp-about');
+        const breathing = document.querySelector('.pdp-breathing');
+        const extras = document.getElementById('canvasExtras');
+        if (about) about.hidden = true;
+        if (breathing) breathing.hidden = true;
+        if (extras) extras.hidden = true;
+        return;
+      }
+
+      const altImg = product.image === catalogAPI.IMG_A ? catalogAPI.IMG_B : catalogAPI.IMG_A;
+
+      document.title = `${product.name} — GYARA GYARA`;
+      document.getElementById('pdpImg').src = product.image;
+      document.getElementById('pdpImg').alt = product.name;
+
+      // Multi-angle thumbnail gallery (Front, Left, Right, Top / Detail)
+      const thumbsWrap = document.getElementById('pdpThumbs');
+      const mainImgEl = document.getElementById('pdpImg');
+      const angles = [
+        { label: 'Front', style: 'object-position:center; transform:perspective(900px) rotateY(0deg) rotateX(0deg) scale(1);' },
+        { label: 'Left', style: 'object-position:left center; transform:perspective(900px) rotateY(28deg) scaleX(-1) scale(1.06);' },
+        { label: 'Right', style: 'object-position:right center; transform:perspective(900px) rotateY(-28deg) scale(1.06);' },
+        { label: 'Top', style: 'object-position:center 15%; transform:perspective(900px) rotateX(26deg) scale(1.18);' },
+      ];
+      if (thumbsWrap && mainImgEl) {
+        let currentAngle = 0;
+        let autoTimer = null;
+
+        thumbsWrap.innerHTML = angles.map((a, idx) => `
+          <button type="button" class="pdp-thumb ${idx === 0 ? 'active' : ''}" data-angle="${idx}" aria-label="${a.label} view">
+            <img src="${product.image}" alt="${product.name} ${a.label} view" style="${a.style}" />
+            <span class="pdp-thumb__label">${a.label}</span>
+          </button>
+        `).join('');
+
+        function showAngle(idx) {
+          currentAngle = (idx + angles.length) % angles.length;
+          const angle = angles[currentAngle];
+          mainImgEl.style.cssText = angle.style;
+          thumbsWrap.querySelectorAll('.pdp-thumb').forEach((t, i) => {
+            t.classList.toggle('active', i === currentAngle);
+          });
+        }
+
+        function startAuto() {
+          stopAuto();
+          autoTimer = setInterval(() => showAngle(currentAngle + 1), 3500);
+        }
+
+        function stopAuto() {
+          if (autoTimer) {
+            clearInterval(autoTimer);
+            autoTimer = null;
+          }
+        }
+
+        thumbsWrap.addEventListener('click', (e) => {
+          const btn = e.target.closest('.pdp-thumb');
+          if (!btn) return;
+          showAngle(Number(btn.dataset.angle));
+          startAuto();
+        });
+
+        const prevBtn = document.getElementById('pdpPrev');
+        const nextBtn = document.getElementById('pdpNext');
+        if (prevBtn) prevBtn.addEventListener('click', () => { showAngle(currentAngle - 1); startAuto(); });
+        if (nextBtn) nextBtn.addEventListener('click', () => { showAngle(currentAngle + 1); startAuto(); });
+
+        const stageEl = document.getElementById('pdpStage');
+        if (stageEl) {
+          stageEl.addEventListener('mouseenter', stopAuto);
+          stageEl.addEventListener('mouseleave', startAuto);
+        }
+
+        showAngle(0);
+        startAuto();
+      }
+      document.getElementById('pdpTitle').textContent = product.name;
+      document.getElementById('pdpPrice').textContent = store.formatINR(product.price);
+      document.getElementById('pdpDesc').textContent = product.desc;
+      document.getElementById('specMaterial').textContent = product.material;
+      document.getElementById('specColor').textContent = product.color;
+      document.getElementById('specTexture').textContent = product.texture;
+      document.getElementById('specLength').textContent = product.l;
+      document.getElementById('specWidth').textContent = product.w;
+      document.getElementById('specHeight').textContent = product.h;
+
+      document.getElementById('pdpAboutImg').src = product.image;
+      document.getElementById('pdpWideImg').src = altImg;
+      document.getElementById('pdpStagger1').src = product.image;
+      document.getElementById('pdpStagger2').src = altImg;
+      document.getElementById('pdpStagger3').src = product.image;
+
+      const isCanvas = catalogAPI.isCanvasProduct(product);
+      const customizerEl = document.getElementById('canvasCustomizer');
+      const extrasEl = document.getElementById('canvasExtras');
+      const aboutEl = document.querySelector('.pdp-about');
+      const breathingEl = document.querySelector('.pdp-breathing');
+
+      const ccMaterial = document.getElementById('ccMaterial');
+      const ccFrame = document.getElementById('ccFrame');
+      const ccSize = document.getElementById('ccSize');
+      const ccType = document.getElementById('ccType');
+      const csHeight = document.getElementById('csHeight');
+      const csWidth = document.getElementById('csWidth');
+
+      function getCurrentCustomization() {
+        if (!isCanvas) return null;
+        return {
+          material: ccMaterial ? ccMaterial.value : 'Cotton Canvas',
+          frame: ccFrame ? ccFrame.value : 'Natural Oak',
+          size: ccSize ? ccSize.value : '22',
+          canvasType: ccType ? ccType.value : 'Stretched canvas',
+          height: csHeight ? csHeight.value : `${ccSize ? ccSize.value : '22'} Inches`,
+          width: csWidth ? csWidth.value : `${ccSize ? ccSize.value : '22'} Inches`,
+        };
+      }
+
+      function syncCanvasSelection() {
+        if (!isCanvas) return;
+        const c = getCurrentCustomization();
+        const pricing = catalogAPI.calculateCustomizationPrice(product.price, c.size, c.frame);
+
+        document.getElementById('specMaterial').textContent = c.material;
+        document.getElementById('specColor').textContent = c.frame;
+        document.getElementById('specTexture').textContent = c.canvasType;
+        document.getElementById('specLength').textContent = `${c.size} in`;
+        document.getElementById('specHeight').textContent = c.height;
+        document.getElementById('specWidth').textContent = c.width;
+        document.getElementById('pdpPrice').textContent = store.formatINR(pricing.unitPrice);
+      }
+
+      if (isCanvas) {
+        if (customizerEl) customizerEl.hidden = false;
+        if (extrasEl) extrasEl.hidden = false;
+        if (aboutEl) aboutEl.hidden = true;
+        if (breathingEl) breathingEl.hidden = true;
+
+        [ccMaterial, ccFrame, ccSize, ccType, csHeight, csWidth].forEach((el) => {
+          if (el) el.addEventListener('change', syncCanvasSelection);
+        });
+        if (ccSize) {
+          ccSize.addEventListener('change', () => {
+            const label = `${ccSize.value} Inches`;
+            if (csHeight && [...csHeight.options].some((o) => o.value === label)) csHeight.value = label;
+            if (csWidth && [...csWidth.options].some((o) => o.value === label)) csWidth.value = label;
+            syncCanvasSelection();
+          });
+        }
+        syncCanvasSelection();
+      }
+
+      let qty = 1;
+      function syncQty() {
+        document.getElementById('qtyVal').textContent = String(qty);
+        document.getElementById('qtyVal2').textContent = String(qty);
+      }
+      ['qtyDec', 'qtyDec2'].forEach((btnId) => {
+        const btn = document.getElementById(btnId);
+        if (btn) btn.addEventListener('click', () => { qty = Math.max(1, qty - 1); syncQty(); });
+      });
+      ['qtyInc', 'qtyInc2'].forEach((btnId) => {
+        const btn = document.getElementById(btnId);
+        if (btn) btn.addEventListener('click', () => { qty += 1; syncQty(); });
+      });
+
+      function addCurrent(redirect) {
+        const customization = getCurrentCustomization();
+        store.addToCart(product.id, qty, customization);
+        if (redirect) {
+          window.location.href = 'cart.html';
+        } else {
+          store.showToast(`${qty} × ${product.name} added to cart`);
+        }
+      }
+
+      document.getElementById('pdpAddCart').addEventListener('click', () => addCurrent(false));
+      document.getElementById('pdpBuyNow').addEventListener('click', () => addCurrent(true));
+    })();
+  </script>
+</body>
+</html>

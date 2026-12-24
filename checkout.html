@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — GYARA GYARA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="about.css" />
+  <link rel="stylesheet" href="checkout.css" />
+</head>
+<body class="co-body">
+
+  <header class="site-header about-header">
+    <a href="cart.html" class="hamburger-btn" aria-label="Back to Cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 18 9 12 15 6" /></svg>
+    </a>
+    <nav class="nav-left">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="shop.html" class="nav-link">Shop Now</a>
+      <a href="about.html" class="nav-link">About Us</a>
+    </nav>
+    <a href="index.html" class="brand-logo" aria-label="GYARA GYARA">
+      <img src="assets/icons/logo-light.svg" alt="GYARA GYARA" class="about-header__logo" />
+    </a>
+    <div class="nav-right">
+      <a href="wishlist.html" class="icon-btn" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="icon-badge icon-badge--red" id="hdrWishBadge" hidden>0</span>
+      </a>
+      <a href="cart.html" class="icon-btn" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="icon-badge icon-badge--red" id="hdrCartBadge" hidden>0</span>
+      </a>
+      <a href="profile.html" class="icon-btn" aria-label="Profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="co-main">
+    <div class="co-head">
+      <h1 class="co-title">Checkout</h1>
+      <span class="test-badge">TEST MODE</span>
+    </div>
+
+    <div class="test-notice">
+      This is a simulated payment system for development purposes. No real money will be transferred.
+    </div>
+
+    <div class="co-grid">
+      <div>
+        <!-- Step 1: Shipping Address -->
+        <section class="co-card">
+          <h2 class="co-card__title">1. Shipping Address</h2>
+          <div id="addrContainer" class="addr-list">
+            <p style="color:#625D54;font-size:14px;">Loading your saved addresses…</p>
+          </div>
+          <div style="margin-top:16px;">
+            <a href="profile.html" class="btn-outline" style="height:36px;padding:0 18px;display:inline-flex;align-items:center;">Manage / Add Address</a>
+          </div>
+        </section>
+
+        <!-- Step 2: Create Test Order -->
+        <section class="co-card" id="createOrderCard">
+          <h2 class="co-card__title">2. Confirm Order</h2>
+          <p style="font-size:14px;color:#4A443B;margin-bottom:16px;">
+            Final pricing, canvas customization charges, and stock are verified securely on the server before payment.
+          </p>
+          <button type="button" class="btn-primary-navy" id="createOrderBtn">Proceed to Mock Payment</button>
+          <div id="orderFeedback" class="co-feedback" hidden></div>
+        </section>
+
+        <!-- Step 3: Interactive Simulated Payment -->
+        <section class="co-card" id="paymentCard" hidden>
+          <h2 class="co-card__title">3. Simulated Payment <span class="test-badge" style="margin-left:8px;">TEST MODE</span></h2>
+          <p id="pendingOrderInfo" style="font-family:'Poppins',sans-serif;font-size:13px;color:#4A443B;margin-bottom:16px;"></p>
+
+          <div class="pm-options" role="radiogroup" aria-label="Simulated payment method">
+            <button type="button" class="pm-option active" data-method="upi">UPI</button>
+            <button type="button" class="pm-option" data-method="card">Debit / Credit Card</button>
+            <button type="button" class="pm-option" data-method="netbanking">Net Banking</button>
+          </div>
+
+          <!-- UPI Panel -->
+          <div class="pm-panel" id="panel-upi">
+            <div class="pm-panel__head">
+              <div class="pm-panel__title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                UPI Test Payment
+              </div>
+              <span class="pm-amount-pill" id="upiAmountPill">₹0</span>
+            </div>
+            <div class="upi-layout">
+              <div class="upi-qr-box">
+                <svg width="116" height="116" viewBox="0 0 116 116" aria-label="Non-functional demo QR code">
+                  <rect width="116" height="116" fill="#FFFFFF"/>
+                  <rect x="8" y="8" width="28" height="28" fill="none" stroke="#16273B" stroke-width="4"/>
+                  <rect x="16" y="16" width="12" height="12" fill="#16273B"/>
+                  <rect x="80" y="8" width="28" height="28" fill="none" stroke="#16273B" stroke-width="4"/>
+                  <rect x="88" y="16" width="12" height="12" fill="#16273B"/>
+                  <rect x="8" y="80" width="28" height="28" fill="none" stroke="#16273B" stroke-width="4"/>
+                  <rect x="16" y="88" width="12" height="12" fill="#16273B"/>
+                  <rect x="46" y="12" width="8" height="8" fill="#16273B"/>
+                  <rect x="60" y="20" width="8" height="8" fill="#16273B"/>
+                  <rect x="46" y="46" width="24" height="24" fill="#EDE2CE" stroke="#16273B" stroke-width="2"/>
+                  <text x="58" y="62" text-anchor="middle" font-size="9" font-family="Poppins,sans-serif" fill="#16273B" font-weight="600">TEST</text>
+                  <rect x="14" y="48" width="10" height="10" fill="#16273B"/>
+                  <rect x="84" y="52" width="16" height="8" fill="#16273B"/>
+                  <rect x="48" y="84" width="10" height="10" fill="#16273B"/>
+                  <rect x="68" y="80" width="14" height="14" fill="#16273B"/>
+                  <rect x="90" y="92" width="14" height="14" fill="#16273B"/>
+                </svg>
+                <div class="upi-qr-label">DEMO QR · NOT REAL</div>
+              </div>
+              <div class="pm-kv">
+                <div>Test UPI ID: <strong>testuser@demo-upi</strong></div>
+                <div>Mode: <strong>Simulated Only (No Real Debit)</strong></div>
+                <p style="font-size:12px;color:#625D54;margin-top:8px;">
+                  Click below to start a simulated UPI confirmation flow. No UPI PIN is requested.
+                </p>
+              </div>
+            </div>
+            <div class="pm-btn-row">
+              <button type="button" class="btn-primary-navy" id="startUpiBtn">Simulate UPI Payment</button>
+              <button type="button" class="btn-sim btn-sim--cancel" data-cancel-btn>Cancel Payment</button>
+            </div>
+          </div>
+
+          <!-- Debit / Credit Card Panel -->
+          <div class="pm-panel" id="panel-card" hidden>
+            <div class="pm-panel__head">
+              <div class="pm-panel__title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                Test Card Payment
+              </div>
+              <span class="pm-amount-pill" id="cardAmountPill">₹0</span>
+            </div>
+            <div class="demo-card-preview">
+              <div class="demo-card-top">
+                <span>GYARA DEMO CARD</span>
+                <span>TEST MODE</span>
+              </div>
+              <div class="demo-card-number">••••  ••••  ••••  4242</div>
+              <div class="demo-card-bottom">
+                <div><span>CARDHOLDER</span>GYARA TEST CUSTOMER</div>
+                <div><span>EXPIRES</span>12/28</div>
+              </div>
+            </div>
+            <p class="pm-kv" style="font-size:12px;margin-bottom:14px;">
+              Predefined fictional test card. Do not enter real card numbers, CVVs, or OTPs.
+            </p>
+            <div class="pm-btn-row">
+              <button type="button" class="btn-primary-navy" id="startCardBtn">Simulate Card Payment</button>
+              <button type="button" class="btn-sim btn-sim--cancel" data-cancel-btn>Cancel Payment</button>
+            </div>
+          </div>
+
+          <!-- Net Banking Panel -->
+          <div class="pm-panel" id="panel-netbanking" hidden>
+            <div class="pm-panel__head">
+              <div class="pm-panel__title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 22 7 12 2"/><rect x="4" y="10" width="3" height="8"/><rect x="10.5" y="10" width="3" height="8"/><rect x="17" y="10" width="3" height="8"/><line x1="2" y1="21" x2="22" y2="21"/></svg>
+                Simulated Net Banking
+              </div>
+              <span class="pm-amount-pill" id="nbAmountPill">₹0</span>
+            </div>
+            <div class="bank-grid" role="radiogroup" aria-label="Demo banks">
+              <button type="button" class="bank-option selected" data-bank="Demo Bank A">Demo Bank A</button>
+              <button type="button" class="bank-option" data-bank="Demo Bank B">Demo Bank B</button>
+              <button type="button" class="bank-option" data-bank="Demo Bank C">Demo Bank C</button>
+            </div>
+            <p class="pm-kv" style="font-size:12.5px;margin-bottom:14px;">
+              Selected bank: <strong id="selectedBankLabel">Demo Bank A</strong> · Simulated authorization only.
+            </p>
+            <div class="pm-btn-row">
+              <button type="button" class="btn-primary-navy" id="startNbBtn">Proceed to Test Payment</button>
+              <button type="button" class="btn-sim btn-sim--cancel" data-cancel-btn>Cancel Payment</button>
+            </div>
+          </div>
+
+          <!-- Processing / Outcome Confirmation Panel -->
+          <div class="pm-panel pm-processing" id="panel-confirm" hidden>
+            <div class="pm-spinner" id="confirmSpinner"></div>
+            <h3 id="confirmHeading" style="font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;margin-bottom:6px;">
+              Waiting for simulated payment confirmation…
+            </h3>
+            <p id="confirmSubtext" class="pm-kv" style="margin-bottom:18px;">
+              Select an outcome below to complete this test transaction on the backend.
+            </p>
+            <div class="sim-actions" id="confirmOutcomeBtns">
+              <button type="button" class="btn-sim btn-sim--success" data-outcome="success">Simulate Success</button>
+              <button type="button" class="btn-sim btn-sim--fail" data-outcome="failed">Simulate Failed</button>
+              <button type="button" class="btn-sim btn-sim--cancel" data-outcome="cancelled">Cancel Payment</button>
+            </div>
+          </div>
+
+          <!-- Success State -->
+          <div class="pm-panel pm-processing" id="panel-success" hidden>
+            <div class="pm-success-icon">✓</div>
+            <h3 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;color:#1E6045;margin-bottom:6px;">
+              Test Payment Successful
+            </h3>
+            <p id="successDetails" class="pm-kv" style="margin-bottom:12px;"></p>
+            <p style="font-family:'Poppins',sans-serif;font-size:12px;color:#625D54;">Redirecting to your verified order confirmation…</p>
+          </div>
+
+          <!-- Failed State -->
+          <div class="pm-panel pm-processing" id="panel-failed" hidden>
+            <div class="pm-error-icon">!</div>
+            <h3 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;color:#9B2C2C;margin-bottom:6px;">
+              Simulated Payment Failed
+            </h3>
+            <p id="failedDetails" class="pm-kv" style="margin-bottom:16px;"></p>
+            <div class="pm-btn-row" style="justify-content:center;">
+              <button type="button" class="btn-primary-navy" id="retrySameMethodBtn" style="flex:0 1 200px;">Retry Payment</button>
+              <button type="button" class="btn-sim btn-sim--cancel" id="changeMethodBtn">Change Payment Method</button>
+            </div>
+          </div>
+
+          <div id="payFeedback" class="co-feedback" hidden></div>
+        </section>
+      </div>
+
+      <!-- Order Summary -->
+      <aside class="co-card">
+        <h2 class="co-card__title">Order Summary</h2>
+        <div id="summaryItems">
+          <p style="color:#625D54;font-size:14px;">Loading cart…</p>
+        </div>
+        <div class="sum-line"><span>Subtotal</span><strong id="sumSubtotal">₹0</strong></div>
+        <div class="sum-line"><span>Shipping</span><strong id="sumShipping">₹0</strong></div>
+        <div class="sum-line sum-line--total"><span>Total</span><strong id="sumTotal">₹0</strong></div>
+        <p style="font-family:'Poppins',sans-serif;font-size:11px;color:#625D54;margin-top:10px;">
+          Frontend totals are estimates until confirmed by the server.
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <section class="brand-break">
+    <img src="assets/icons/logo-dark.svg" alt="GYARA GYARA" class="brand-break__logo" />
+  </section>
+
+  <div class="toast" id="pageToast" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="products.js"></script>
+  <script src="store.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

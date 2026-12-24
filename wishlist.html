@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wishlist — GYARA GYARA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="about.css" />
+  <link rel="stylesheet" href="pages.css" />
+</head>
+<body class="page-body">
+
+  <header class="site-header about-header">
+    <a href="index.html" class="hamburger-btn" aria-label="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 18 9 12 15 6" /></svg>
+    </a>
+    <nav class="nav-left">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="shop.html" class="nav-link">Shop Now</a>
+      <a href="about.html" class="nav-link">About Us</a>
+    </nav>
+    <a href="index.html" class="brand-logo" aria-label="GYARA GYARA">
+      <img src="assets/icons/logo-light.svg" alt="GYARA GYARA" class="about-header__logo" />
+    </a>
+    <div class="nav-right">
+      <a href="wishlist.html" class="icon-btn" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="icon-badge" id="hdrWishBadge" hidden>0</span>
+      </a>
+      <a href="cart.html" class="icon-btn" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="icon-badge" id="hdrCartBadge" hidden>0</span>
+      </a>
+      <a href="profile.html" class="icon-btn" aria-label="Profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="page-head">
+      <h1 class="page-title">My Wishlist</h1>
+      <span class="page-count" id="wishCountText">0 saved items</span>
+    </div>
+    <div id="wishContainer"></div>
+  </main>
+
+  <section class="brand-break">
+    <img src="assets/icons/logo-dark.svg" alt="GYARA GYARA" class="brand-break__logo" />
+  </section>
+
+  <footer class="site-footer" id="footer">
+    <svg class="footer-art footer-art--left" viewBox="0 0 360 400" fill="none" preserveAspectRatio="none">
+      <g stroke="rgba(245,242,234,0.62)" stroke-width="1">
+        <path d="M0 18 Q76 18 76 94 L76 400" />
+        <path d="M0 0 Q100 0 100 76 L100 400" />
+        <path d="M24 -12 Q124 -12 124 64 L124 400" />
+        <path d="M48 -18 Q148 -18 148 56 L148 400" />
+        <path d="M72 -24 Q172 -24 172 48 L172 400" />
+      </g>
+      <g stroke="rgba(245,242,234,0.12)" stroke-width="1">
+        <path d="M204 400 L204 282 A64 64 0 0 1 332 282 L332 400" />
+        <path d="M216 400 L216 284 A52 52 0 0 1 320 284 L320 400" />
+        <path d="M228 400 L228 286 A40 40 0 0 1 308 286 L308 400" />
+        <path d="M240 400 L240 288 A28 28 0 0 1 296 288 L296 400" />
+        <path d="M252 400 L252 290 A16 16 0 0 1 284 290 L284 400" />
+      </g>
+    </svg>
+    <svg class="footer-art footer-art--right" viewBox="0 0 280 420" fill="none" aria-hidden="true">
+      <circle cx="290" cy="140" r="245" fill="rgba(255,255,255,0.32)" />
+      <g stroke="rgba(245,242,234,0.9)" stroke-width="1.4">
+        <circle cx="310" cy="185" r="305" />
+        <circle cx="310" cy="185" r="270" />
+        <circle cx="310" cy="185" r="235" />
+        <circle cx="310" cy="185" r="200" />
+        <circle cx="310" cy="185" r="165" />
+        <circle cx="310" cy="185" r="130" />
+      </g>
+    </svg>
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <h2 class="footer-heading">How can we help?<br />contact us anytime</h2>
+        <p class="footer-contact">
+          Contact us on : &nbsp;<a href="tel:+918156087656">+91 8156087656</a><br />
+          <a href="mailto:hello11.11india@gmail.com">hello11.11india@gmail.com</a>
+        </p>
+      </div>
+      <div class="footer-bottom">
+        <a href="index.html#terms" class="footer-link">Terms and Condition</a>
+        <div class="footer-social">
+          <span>Follow Us</span>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="pageToast" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="products.js"></script>
+  <script src="store.js"></script>
+  <script>
+    (function () {
+      const catalogAPI = window.GyaraCatalog;
+      const store = window.GyaraStore;
+      if (!catalogAPI || !store) return;
+
+      const container = document.getElementById('wishContainer');
+      const countText = document.getElementById('wishCountText');
+
+      function render() {
+        const wishlist = store.getWishlist();
+        store.updateHeaderBadges();
+        const items = wishlist.map((id) => catalogAPI.getProductById(id)).filter(Boolean);
+        if (countText) countText.textContent = `${items.length} saved item${items.length === 1 ? '' : 's'}`;
+        if (!container) return;
+
+        if (items.length === 0) {
+          container.innerHTML = `
+            <div class="empty-box">
+              <h2>Your wishlist is empty</h2>
+              <p>Save your favorite handcrafted ceramics to revisit them anytime.</p>
+              <a href="shop.html" class="btn-cta-dark">Explore Shop Now</a>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = `<div class="wish-grid">${items.map((p) => `
+          <article class="wish-card">
+            <a href="product.html?id=${encodeURIComponent(p.id)}">
+              <img src="${p.image}" alt="${p.name}" class="wish-card__img" />
+            </a>
+            <span class="wish-card__cat">${p.category}</span>
+            <a href="product.html?id=${encodeURIComponent(p.id)}" class="wish-card__title">${p.name}</a>
+            <p class="wish-card__price">${store.formatINR(p.price)}</p>
+            <div class="wish-card__actions">
+              <button class="btn-cta-dark" style="height:38px;padding:0 12px" data-move="${p.id}">Add to Cart</button>
+              <button class="btn-remove" data-remove="${p.id}">Remove</button>
+            </div>
+          </article>
+        `).join('')}</div>`;
+      }
+
+      if (container) {
+        container.addEventListener('click', (e) => {
+          const rem = e.target.closest('[data-remove]');
+          const move = e.target.closest('[data-move]');
+          if (rem) {
+            store.removeFromWishlist(rem.dataset.remove);
+            store.showToast('Removed from wishlist');
+            render();
+          } else if (move) {
+            const p = catalogAPI.getProductById(move.dataset.move);
+            if (p) {
+              store.addToCart(p.id, 1);
+              store.showToast(`${p.name} added to cart`);
+            }
+          }
+        });
+      }
+
+      window.addEventListener('gyara:store-updated', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

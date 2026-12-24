@@ -1,0 +1,324 @@
+/* ==========================================================================
+   GYARA GYARA — Catalog / Shop Now Page (3D Golden Pedestal Showcase)
+   ========================================================================== */
+
+.catalog-body {
+  background-color: #FCF6E8;
+  color: #161410;
+}
+
+.icon-badge--red {
+  background: #D93829 !important;
+  color: #FFFFFF !important;
+}
+
+.catalog-main {
+  width: 100%;
+  padding: 40px clamp(20px, 4vw, 56px) 72px;
+}
+
+.catalog-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(28px, 2.8vw, 34px);
+  font-weight: 500;
+  color: #161410;
+  margin-bottom: 18px;
+}
+
+/* Search Bar */
+.catalog-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid #C8BFAE;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.55);
+  margin-bottom: 22px;
+}
+
+.catalog-search svg {
+  width: 18px;
+  height: 18px;
+  color: #777064;
+  flex-shrink: 0;
+}
+
+.catalog-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  color: #161410;
+}
+
+/* Tabs + Sort Toolbar */
+.catalog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(185, 177, 163, 0.55);
+  margin-bottom: 36px;
+}
+
+.catalog-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.cat-tab {
+  position: relative;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14.5px;
+  font-weight: 400;
+  color: #4A443B;
+  padding: 4px 0;
+  transition: color 220ms ease;
+}
+
+.cat-tab:hover,
+.cat-tab.active {
+  color: #11100D;
+  font-weight: 500;
+}
+
+.cat-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -15px;
+  height: 2px;
+  background: #161410;
+}
+
+.sort-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  color: #4A443B;
+}
+
+.sort-wrap select {
+  border: none;
+  background: transparent;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #161410;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+/* 4-Column 3D Pedestal Product Grid */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 44px 28px;
+}
+
+.cat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 8px 14px;
+  animation: fadeSlideUp 480ms ease both;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cat-wish {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  z-index: 6;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3D3830;
+  transition: transform 220ms ease;
+}
+
+.cat-wish:hover {
+  transform: scale(1.12);
+}
+
+.cat-wish.active svg {
+  fill: #E03E2D;
+  stroke: #E03E2D;
+}
+
+/* 3D Golden Arch + Cylindrical Podium Stage */
+.podium-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 0.92;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  transform-style: preserve-3d;
+  transition: transform 260ms ease;
+}
+
+.podium-arch {
+  position: absolute;
+  bottom: 42px;
+  width: 62%;
+  height: 76%;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(155deg, #F0C98D 0%, #B8874A 48%, #634420 100%);
+  box-shadow: 0 14px 28px rgba(36, 24, 10, 0.25), inset 0 0 22px rgba(255, 244, 214, 0.45);
+  transform: translateZ(-10px);
+}
+
+.podium-product {
+  position: relative;
+  z-index: 3;
+  width: 62%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 242, 214, 0.7);
+  box-shadow: 0 18px 28px rgba(16, 12, 8, 0.32), inset 0 -8px 16px rgba(20, 14, 8, 0.18);
+  transform: translateZ(26px);
+  animation: gentleFloat3D 4.6s ease-in-out infinite;
+}
+
+.podium-product img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+@keyframes gentleFloat3D {
+  0%, 100% { transform: translateZ(26px) translateY(0px) rotateY(-2deg); }
+  50% { transform: translateZ(26px) translateY(-7px) rotateY(2deg); }
+}
+
+.podium-product img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.podium-base {
+  position: relative;
+  z-index: 2;
+  width: 72%;
+  height: 44px;
+  margin-top: -12px;
+  border-radius: 6px / 14px;
+  background: linear-gradient(90deg, #C7BBA8 0%, #F4EEE3 32%, #FFFFFF 52%, #C9B28B 82%, #A68452 100%);
+  border-top: 3px solid #D4AF72;
+  box-shadow: 0 14px 20px rgba(22, 18, 12, 0.22);
+  transform: translateZ(6px);
+}
+
+/* Info & Actions */
+.cat-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #161410;
+  margin-bottom: 2px;
+}
+
+.cat-price {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #161410;
+  margin-bottom: 12px;
+}
+
+.cat-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cat-add-btn {
+  flex: 1;
+  height: 34px;
+  border: 1px solid #3D3830;
+  border-radius: 3px;
+  background: transparent;
+  color: #161410;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.cat-add-btn:hover {
+  background: #16273B;
+  border-color: #16273B;
+  color: #FFFFFF;
+}
+
+.cat-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #3D3830;
+  border-radius: 3px;
+  height: 34px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+}
+
+.cat-stepper button {
+  width: 24px;
+  height: 100%;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cat-stepper span {
+  min-width: 20px;
+  text-align: center;
+  font-weight: 500;
+}
+
+@media (max-width: 1100px) {
+  .catalog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+}

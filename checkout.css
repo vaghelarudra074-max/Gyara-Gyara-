@@ -1,0 +1,479 @@
+/* ==========================================================================
+   GYARA GYARA — Checkout & Mock Payment Styles
+   ========================================================================== */
+
+.co-body {
+  background-color: #FCF6E8;
+  color: #161410;
+  min-height: 100vh;
+}
+
+.co-main {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 44px clamp(20px, 4vw, 48px) 84px;
+}
+
+.co-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid rgba(22, 20, 16, 0.2);
+  padding-bottom: 16px;
+  margin-bottom: 32px;
+}
+
+.co-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(32px, 3.4vw, 44px);
+  font-weight: 600;
+  color: #11100D;
+}
+
+.test-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #FFF3CD;
+  border: 1.5px solid #B7791F;
+  color: #744210;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.test-notice {
+  background: #FFF8E6;
+  border: 1px solid #D69E2E;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: #744210;
+  margin-bottom: 28px;
+}
+
+.co-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.co-card {
+  background: #EDE2CE;
+  border: 2px solid #161410;
+  border-radius: 12px;
+  padding: 26px;
+  margin-bottom: 24px;
+  box-shadow: -8px 6px 16px rgba(22, 20, 16, 0.12);
+}
+
+.co-card__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(22, 20, 16, 0.18);
+  padding-bottom: 10px;
+}
+
+/* Address Radio Cards */
+.addr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.addr-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1.5px solid #625D54;
+  border-radius: 8px;
+  background: #FCF6E8;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.addr-option.selected {
+  border-color: #16273B;
+  background: #FFFFFF;
+}
+
+.addr-option input {
+  margin-top: 4px;
+}
+
+.addr-meta {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #24211B;
+}
+
+/* Payment Method Selector */
+.pm-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.pm-option {
+  border: 1.5px solid #625D54;
+  border-radius: 8px;
+  padding: 14px 10px;
+  background: #FCF6E8;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.pm-option.active {
+  background: #16273B;
+  border-color: #16273B;
+  color: #FFFFFF;
+}
+
+.sim-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.btn-sim {
+  height: 42px;
+  border-radius: 6px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: opacity 180ms ease;
+}
+
+.btn-sim:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.btn-sim--success { background: #1E6045; color: #FFFFFF; }
+.btn-sim--fail { background: #9B2C2C; color: #FFFFFF; }
+.btn-sim--cancel { background: transparent; border-color: #625D54; color: #161410; }
+
+/* Interactive Payment Panels */
+.pm-panel {
+  background: #FCF6E8;
+  border: 1.5px solid #B9B1A3;
+  border-radius: 10px;
+  padding: 20px;
+  animation: pmFadeIn 220ms ease;
+}
+
+@keyframes pmFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pm-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.pm-panel__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #16273B;
+}
+
+.pm-amount-pill {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #16273B;
+  background: #EDE2CE;
+  border: 1px solid #B9B1A3;
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+.upi-layout {
+  display: grid;
+  grid-template-columns: 152px 1fr;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.upi-qr-box {
+  background: #FFFFFF;
+  border: 1.5px dashed #B7791F;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+
+.upi-qr-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #744210;
+  margin-top: 6px;
+}
+
+.pm-kv {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: #4A443B;
+  line-height: 1.65;
+}
+
+.pm-kv strong {
+  color: #161410;
+}
+
+.demo-card-preview {
+  background: linear-gradient(135deg, #16273B 0%, #243C58 100%);
+  color: #FCF6E8;
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 18px rgba(22, 39, 59, 0.2);
+  font-family: 'Poppins', sans-serif;
+}
+
+.demo-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  opacity: 0.85;
+  margin-bottom: 22px;
+}
+
+.demo-card-number {
+  font-size: clamp(16px, 2.2vw, 20px);
+  letter-spacing: 0.16em;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.demo-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.demo-card-bottom span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  opacity: 0.72;
+  margin-bottom: 2px;
+}
+
+.bank-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.bank-option {
+  border: 1.5px solid #B9B1A3;
+  border-radius: 8px;
+  background: #FFFFFF;
+  padding: 12px 10px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #161410;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.bank-option.selected {
+  border-color: #16273B;
+  background: #16273B;
+  color: #FFFFFF;
+}
+
+.pm-btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pm-btn-row .btn-primary-navy {
+  flex: 1 1 200px;
+}
+
+.pm-btn-row .btn-sim--cancel {
+  flex: 0 0 auto;
+  padding: 0 18px;
+  height: 44px;
+}
+
+.pm-processing {
+  text-align: center;
+  padding: 20px 16px;
+}
+
+.pm-spinner {
+  width: 38px;
+  height: 38px;
+  border: 3px solid #EDE2CE;
+  border-top-color: #16273B;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  animation: pmSpin 800ms linear infinite;
+}
+
+@keyframes pmSpin {
+  to { transform: rotate(360deg); }
+}
+
+.pm-success-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #1E6045;
+  color: #FFFFFF;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  animation: pmPop 280ms ease;
+}
+
+@keyframes pmPop {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.pm-error-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #9B2C2C;
+  color: #FFFFFF;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+
+@media (max-width: 600px) {
+  .upi-layout,
+  .bank-grid {
+    grid-template-columns: 1fr;
+  }
+  .upi-qr-box {
+    max-width: 180px;
+    margin: 0 auto;
+  }
+}
+
+/* Summary Items */
+.sum-item {
+  display: grid;
+  grid-template-columns: 58px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(22, 20, 16, 0.14);
+}
+
+.sum-item img {
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.sum-item__name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.sum-item__meta {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  color: #625D54;
+}
+
+.sum-item__price {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sum-line {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.sum-line--total {
+  font-size: 18px;
+  font-weight: 600;
+  border-top: 1px solid rgba(22, 20, 16, 0.2);
+  padding-top: 12px;
+  margin-top: 12px;
+}
+
+.co-feedback {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #FFF5F5;
+  color: #9B2C2C;
+  border: 1px solid #FEB2B2;
+}
+
+.co-feedback--ok {
+  background: #F0FFF4;
+  color: #1E6045;
+  border-color: #9AE6B4;
+}
+
+@media (max-width: 860px) {
+  .co-grid {
+    grid-template-columns: 1fr;
+  }
+  .pm-options,
+  .sim-actions {
+    grid-template-columns: 1fr;
+  }
+}

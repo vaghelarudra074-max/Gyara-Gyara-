@@ -1,0 +1,587 @@
+/* ==========================================================================
+   GYARA GYARA — Product Detail Page (Editorial Layout)
+   ========================================================================== */
+
+.pdp-body {
+  background-color: #FCF6E8;
+  color: #161410;
+}
+
+.icon-badge--red {
+  background: #D93829 !important;
+  color: #FFFFFF !important;
+}
+
+.pdp-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px);
+}
+
+/* Top Hero */
+.pdp-top {
+  padding: 48px 0 64px;
+}
+
+.pdp-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 88px);
+  align-items: start;
+}
+
+.pdp-main-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #EDE2CE;
+  margin-bottom: 14px;
+  perspective: 900px;
+}
+
+.pdp-slide-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(22, 20, 16, 0.25);
+  background: rgba(252, 246, 232, 0.88);
+  color: #161410;
+  font-size: 24px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.pdp-slide-btn:hover {
+  background: #16273B;
+  border-color: #16273B;
+  color: #FFFFFF;
+}
+
+.pdp-slide-btn--prev {
+  left: 12px;
+}
+
+.pdp-slide-btn--next {
+  right: 12px;
+}
+
+.pdp-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-style: preserve-3d;
+  transition: transform 420ms ease, object-position 420ms ease;
+}
+
+.pdp-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.pdp-thumb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1.5px solid rgba(22, 20, 16, 0.2);
+  background: #EDE2CE;
+  padding: 0;
+  cursor: pointer;
+  transition: border-color 200ms ease, transform 200ms ease;
+}
+
+.pdp-thumb:hover {
+  border-color: #161410;
+}
+
+.pdp-thumb.active {
+  border: 2px solid #16273B;
+}
+
+.pdp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pdp-thumb__label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(22, 20, 16, 0.68);
+  color: #FFFFFF;
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  padding: 2px 0;
+  text-align: center;
+}
+
+.pdp-desc-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #161410;
+  margin-bottom: 10px;
+}
+
+.pdp-desc-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 19px;
+  line-height: 1.5;
+  color: #24211B;
+  margin-bottom: 18px;
+}
+
+.pdp-thin-line {
+  border: none;
+  border-top: 1px solid rgba(22, 20, 16, 0.28);
+}
+
+/* Right Specs & Buttons */
+.pdp-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 500;
+  color: #161410;
+  margin-bottom: 4px;
+}
+
+.pdp-price {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #161410;
+  margin-bottom: 32px;
+}
+
+.pdp-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid rgba(22, 20, 16, 0.2);
+  border-bottom: 1px solid rgba(22, 20, 16, 0.2);
+  padding: 18px 0;
+  margin-bottom: 36px;
+}
+
+.pdp-spec-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 20px;
+}
+
+.pdp-spec-col--border {
+  border-left: 1px solid rgba(22, 20, 16, 0.2);
+  padding-left: 24px;
+  padding-right: 0;
+}
+
+.pdp-spec-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+}
+
+.pdp-spec-row span {
+  color: #625D54;
+}
+
+.pdp-spec-row strong {
+  color: #161410;
+  font-weight: 500;
+}
+
+.pdp-action-row {
+  display: grid;
+  grid-template-columns: 1fr 96px;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.pdp-btn {
+  height: 40px;
+  border: 1px solid #3D3830;
+  border-radius: 3px;
+  background: transparent;
+  color: #161410;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.pdp-btn:hover {
+  background: #16273B;
+  border-color: #16273B;
+  color: #FFFFFF;
+}
+
+.pdp-stepper {
+  height: 40px;
+  border: 1px solid #3D3830;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+}
+
+.pdp-stepper button {
+  width: 22px;
+  height: 100%;
+  font-size: 15px;
+}
+
+.pdp-scroll-down {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+  color: #161410;
+}
+
+/* About the Product */
+.pdp-about {
+  padding: 40px 0 84px;
+}
+
+.pdp-section-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  color: #161410;
+  margin-bottom: 24px;
+}
+
+.pdp-about-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 0;
+  align-items: end;
+}
+
+.pdp-about-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.pdp-about-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pdp-texture-tag {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: rgba(22, 20, 16, 0.78);
+  color: #FFFFFF;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  padding: 12px 26px;
+}
+
+.pdp-about-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pdp-about-art {
+  width: 220px;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  margin-bottom: -18px;
+}
+
+.pdp-callout {
+  width: 100%;
+  background: #DFDCD6;
+  padding: 44px 32px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #161410;
+}
+
+/* Breathing Space Warm Beige Section */
+.pdp-breathing {
+  background: #EDE2CE;
+  padding: 64px 0 84px;
+}
+
+.pdp-wide-photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  margin-bottom: 56px;
+}
+
+.pdp-wide-photo img,
+.pdp-stagger-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pdp-stagger-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 42px;
+  align-items: center;
+  margin-bottom: 52px;
+}
+
+.pdp-stagger-photo {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.pdp-corner-frame {
+  height: 180px;
+}
+
+.pdp-corner-frame--tr {
+  border-top: 1.5px solid #161410;
+  border-right: 1.5px solid #161410;
+  align-self: start;
+}
+
+.pdp-corner-frame--tl {
+  border-top: 1.5px solid #161410;
+  border-left: 1.5px solid #161410;
+  align-self: start;
+}
+
+.pdp-stagger-row--bottom {
+  grid-template-columns: 0.75fr;
+}
+
+.pdp-stagger-photo--wrapped {
+  padding: 0 0 18px 18px;
+  border-left: 1.5px solid #161410;
+  border-bottom: 1.5px solid #161410;
+}
+
+.canvas-customizer[hidden],
+.canvas-extras[hidden],
+.pdp-about[hidden],
+.pdp-breathing[hidden] {
+  display: none !important;
+}
+
+/* Canvas Customizer */
+.canvas-customizer {
+  border-top: 1px solid rgba(22, 20, 16, 0.25);
+  border-bottom: 1px solid rgba(22, 20, 16, 0.25);
+  padding: 20px 0;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cc-row {
+  display: grid;
+  grid-template-columns: 125px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.cc-row label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: #24211B;
+  text-align: right;
+}
+
+.cc-row select {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #3D3830;
+  border-radius: 5px;
+  background: transparent;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: #161410;
+  cursor: pointer;
+}
+
+.cc-pills {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.cc-pill {
+  flex: 1;
+  height: 34px;
+  border-radius: 6px;
+  background: #8E939A;
+  color: #FFFFFF;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 200ms ease;
+}
+
+.cc-pill:hover {
+  background: #16273B;
+}
+
+.cc-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(22, 20, 16, 0.28);
+}
+
+/* Canvas Extra Cards (Speciality Paper & Custom Size) */
+.canvas-extras {
+  padding: 12px 0 72px;
+}
+
+.extra-card {
+  position: relative;
+  background: #EDE2CE;
+  border: 1.5px solid #24211B;
+  border-radius: 8px;
+  padding: 26px 32px;
+  margin-bottom: 36px;
+  box-shadow: -6px 6px 14px rgba(22, 20, 16, 0.12);
+}
+
+.extra-card--size {
+  max-width: 82%;
+}
+
+.extra-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.extra-card h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  color: #161410;
+}
+
+.extra-card__text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 20px;
+  line-height: 1.45;
+  color: #161410;
+  max-width: 680px;
+  margin-bottom: 14px;
+}
+
+.extra-card__foot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.extra-link {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #161410;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cs-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin: 18px 0 16px;
+}
+
+.cs-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: #161410;
+}
+
+.cs-field select {
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid #3D3830;
+  border-radius: 5px;
+  background: transparent;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+}
+
+.cs-note {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #3D3830;
+}
+
+.cs-frame-art {
+  position: absolute;
+  right: -110px;
+  top: -26px;
+  width: 210px;
+  height: auto;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .extra-card--size {
+    max-width: 100%;
+  }
+
+  .cs-frame-art {
+    display: none;
+  }
+
+  .pdp-hero-grid,
+  .pdp-about-grid,
+  .pdp-stagger-row,
+  .pdp-stagger-row--bottom {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .pdp-corner-frame {
+    display: none;
+  }
+}

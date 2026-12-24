@@ -1,0 +1,463 @@
+/* ==========================================================================
+   GYARA GYARA — About Us Page Styles (Stories Shaped in Wood)
+   ========================================================================== */
+
+.about-body {
+  background-color: #FCF6E8;
+  color: #161410;
+}
+
+/* Solid Navy Header */
+.about-header {
+  position: sticky;
+  top: 0;
+  background-color: #16273B;
+  color: #FFFFFF;
+  border-bottom: none;
+  backdrop-filter: none;
+  border-radius: 0;
+  padding: 14px clamp(20px, 4vw, 56px);
+}
+
+.about-header .nav-link {
+  color: #FFFFFF;
+}
+
+.about-header .nav-link--active {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.about-header__logo {
+  height: 54px;
+  width: auto;
+  display: block;
+}
+
+/* Hero Banner */
+.about-hero {
+  position: relative;
+  background-color: #E6DFCE;
+  min-height: calc(100vh - 82px);
+  padding: 72px clamp(24px, 6vw, 96px) 58px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.about-hero__bg-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+  filter: contrast(1.15);
+  pointer-events: none;
+}
+
+.about-hero__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.about-hero__title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+
+.about-hero__kicker {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 400;
+  color: #1F1C17;
+}
+
+.about-hero__main {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 600;
+  color: #11100D;
+}
+
+.about-hero__sub {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 500;
+  color: #1F1C17;
+}
+
+.about-hero__plant {
+  position: absolute;
+  right: clamp(8px, 4vw, 60px);
+  bottom: 0;
+  width: clamp(200px, 26vw, 340px);
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Story Main Layout */
+.about-main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 72px clamp(20px, 4vw, 48px) 24px;
+}
+
+.story-block {
+  margin-bottom: 88px;
+}
+
+/* Open-frame Story Boxes */
+.story-frame {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+  border: 2px solid #161410;
+  border-radius: 10px;
+  padding: 28px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.story-frame--left {
+  border-right: none;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.story-frame--right {
+  border-left: none;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.story-text p {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.48;
+  color: #0A0907;
+}
+
+.story-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* Stat Row below Story Frames */
+.story-stat-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  margin-top: -1px;
+}
+
+.story-stat-row--right {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.story-stat-row--left {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.story-note {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.48;
+  color: #0A0907;
+  max-width: 600px;
+  padding-top: 20px;
+}
+
+.stat-box {
+  flex-shrink: 0;
+  min-width: 138px;
+  padding: 24px 24px 20px;
+  border: none;
+  border-top: 2px solid #161410;
+  border-right: 2px solid #161410;
+  border-bottom: 2px solid #161410;
+  border-radius: 0 8px 12px 0;
+  background: #EDE2CE;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: -8px 6px 16px rgba(22, 20, 16, 0.14), inset 0 4px 10px rgba(22, 20, 16, 0.08);
+}
+
+.story-stat-row--left .stat-box {
+  border: none;
+  border-top: 2px solid #161410;
+  border-left: 2px solid #161410;
+  border-bottom: 2px solid #161410;
+  border-radius: 8px 0 0 12px;
+  box-shadow: 8px 6px 16px rgba(22, 20, 16, 0.14), inset 0 4px 10px rgba(22, 20, 16, 0.08);
+}
+
+.stat-num {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #11100D;
+}
+
+.stat-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #24211B;
+}
+
+/* Pinned Beige Cards */
+.story-block--offset-right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.story-block--center {
+  display: flex;
+  justify-content: center;
+}
+
+.pinned-card {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  background: #EDE2CE;
+  border: 2px solid #161410;
+  border-radius: 10px;
+  padding: 36px 34px 32px;
+  box-shadow: -8px 6px 16px rgba(22, 20, 16, 0.14), inset 0 4px 10px rgba(22, 20, 16, 0.08);
+}
+
+.pinned-card__media {
+  margin-bottom: 22px;
+}
+
+.pinned-card__media img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.pinned-card__text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.48;
+  color: #0A0907;
+  text-align: center;
+}
+
+.pinned-card--quote {
+  max-width: 820px;
+  padding: 46px 48px;
+}
+
+.quote-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.48;
+  color: #0A0907;
+  text-align: center;
+}
+
+.pin-icon {
+  position: absolute;
+  top: 8px;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  z-index: 3;
+}
+
+.pin-icon--left {
+  left: 16px;
+  transform: scaleX(-1);
+}
+
+.pin-icon--right {
+  right: 16px;
+  transform: none;
+}
+
+/* Discover More Section */
+.discover-section {
+  text-align: center;
+  padding: 12px 0 40px;
+}
+
+.discover-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 64px;
+  background: #C4BEB3;
+  color: #161410;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 4px;
+  margin-bottom: 42px;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+.discover-btn:hover {
+  background: #16273B;
+  color: #FFFFFF;
+}
+
+.discover-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 320px));
+  justify-content: center;
+  gap: 56px;
+  margin-bottom: 64px;
+}
+
+.discover-tile {
+  aspect-ratio: 1 / 1;
+  background: #EDE2CE;
+  border: 2px solid #161410;
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: -8px 6px 16px rgba(22, 20, 16, 0.14);
+  transition: transform 280ms ease;
+}
+
+.discover-tile:hover {
+  transform: translateY(-3px);
+}
+
+.discover-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Discover Detail Modal (opens only on click) */
+.discover-modal[hidden] {
+  display: none;
+}
+
+.discover-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(22, 39, 59, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.discover-modal__card {
+  position: relative;
+  width: min(680px, 94vw);
+  background: #FCF6E8;
+  border: 2px solid #161410;
+  border-radius: 10px;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.discover-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 28px;
+  line-height: 1;
+  color: #161410;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.discover-modal__img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.discover-modal__tag {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #625D54;
+}
+
+.discover-modal__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: #11100D;
+  margin: 6px 0 12px;
+}
+
+.discover-modal__desc {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 19px;
+  line-height: 1.5;
+  color: #1F1C17;
+}
+
+@media (max-width: 640px) {
+  .discover-modal__card {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-hero {
+    padding: 56px 20px 140px;
+  }
+
+  .story-frame,
+  .story-frame--left,
+  .story-frame--right {
+    grid-template-columns: 1fr;
+    border: 1px solid #24211B;
+    border-radius: 8px;
+    padding: 20px;
+  }
+
+  .story-stat-row,
+  .story-stat-row--right,
+  .story-stat-row--left {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .pinned-card,
+  .pinned-card--quote {
+    padding: 40px 22px 26px;
+  }
+
+  .discover-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}

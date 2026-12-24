@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 132" fill="none">
+  <!-- Exact single-stroke diagonal GG monogram -->
+  <g stroke="#16273B" stroke-width="6.5" stroke-linecap="butt" stroke-linejoin="miter">
+    <!-- Top G sweeping smoothly down into bottom G -->
+    <path d="M140 33 H155 C154 45 140 48 134 40 C128 31 132 18 145 16 C158 14 166 26 164 38 C162 46 155 52 153 60 C151 72 160 80 171 79 C182 78 189 69 188 57 H172" />
+  </g>
+  <text x="160" y="114" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="30" font-weight="700" letter-spacing="4.5" fill="#16273B">GYARA GYARA</text>
+</svg>
