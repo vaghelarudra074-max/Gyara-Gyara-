@@ -318,29 +318,47 @@
     btn.addEventListener('click', () => processOutcome(btn.dataset.outcome));
   });
 
-  // Init with proper authentication guard (no silent redirect)
+  // Init with proper authentication guard (hide checkout steps until signed in)
   async function initCheckout() {
     createOrderBtn.disabled = true;
     showBox(orderFeedback, '');
 
+    const createOrderCard = document.getElementById('createOrderCard');
+    const summaryAside = document.querySelector('.co-grid > aside');
+    const manageAddrBtn = document.querySelector('.co-grid a[href="profile.html"]');
+
     try {
       const user = await auth.getUser();
       if (!user) {
+        if (createOrderCard) createOrderCard.hidden = true;
+        if (paymentCard) paymentCard.hidden = true;
+        if (summaryAside) summaryAside.hidden = true;
+        if (manageAddrBtn) {
+          manageAddrBtn.hidden = true;
+          if (manageAddrBtn.parentElement) manageAddrBtn.parentElement.hidden = true;
+        }
+
         addrContainer.innerHTML = `
-          <div style="text-align:left;padding:6px 0;">
-            <p style="font-size:14px;color:#24211B;margin-bottom:12px;">
-              Please sign in to continue to checkout. Your cart and wishlist will be preserved.
+          <div style="text-align:center;padding:20px 10px;">
+            <p style="font-size:15px;color:#24211B;margin-bottom:16px;">
+              Please sign in first to continue to checkout. Your cart and wishlist will be preserved.
             </p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a href="profile.html?next=checkout.html" class="btn-primary-navy" style="width:auto;padding:0 22px;display:inline-flex;align-items:center;">Sign In / Create Account</a>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+              <a href="index.html?login=1&next=checkout.html" class="btn-primary-navy" style="width:auto;padding:0 26px;display:inline-flex;align-items:center;">Sign In First</a>
               <button type="button" class="btn-outline" id="retryAuthBtn" style="height:40px;padding:0 18px;">Retry</button>
             </div>
           </div>
         `;
         const retryBtn = document.getElementById('retryAuthBtn');
         if (retryBtn) retryBtn.addEventListener('click', initCheckout);
-        renderSummary();
         return;
+      }
+
+      if (createOrderCard) createOrderCard.hidden = false;
+      if (summaryAside) summaryAside.hidden = false;
+      if (manageAddrBtn) {
+        manageAddrBtn.hidden = false;
+        if (manageAddrBtn.parentElement) manageAddrBtn.parentElement.hidden = false;
       }
 
       currentUser = user;
@@ -349,8 +367,11 @@
       renderSummary();
       await loadAddresses();
     } catch (err) {
+      if (createOrderCard) createOrderCard.hidden = true;
+      if (summaryAside) summaryAside.hidden = true;
+      if (manageAddrBtn) manageAddrBtn.hidden = true;
       addrContainer.innerHTML = `
-        <div style="padding:6px 0;">
+        <div style="padding:12px 0;text-align:center;">
           <p style="font-size:14px;color:#9B2C2C;margin-bottom:10px;">
             Unable to verify your session right now. Please check your connection and retry.
           </p>

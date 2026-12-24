@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Order Confirmed — GYARA GYARA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -150,11 +151,23 @@
           return;
         }
 
-        // Fetch purchased line items
+        // Fetch purchased line items with product_id and customization
         const { data: orderItems } = await sb
           .from('order_items')
-          .select('product_name, quantity, unit_price_paise, total_paise')
+          .select('product_id, product_name, quantity, unit_price_paise, total_paise, customization')
           .eq('order_id', order.id);
+
+        const productImages = {};
+        if (Array.isArray(orderItems) && orderItems.length > 0) {
+          const ids = [...new Set(orderItems.map((it) => it.product_id).filter(Boolean))];
+          if (ids.length > 0) {
+            const { data: prods } = await sb
+              .from('products')
+              .select('id, image_url')
+              .in('id', ids);
+            (prods || []).forEach((p) => { productImages[p.id] = p.image_url || ''; });
+          }
+        }
 
         icon.textContent = '✓';
         icon.style.background = '#1E6045';
@@ -172,16 +185,33 @@
         details.hidden = false;
 
         if (Array.isArray(orderItems) && orderItems.length > 0) {
+          const esc = (s) => String(s == null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
           const rows = orderItems.map((it) => {
-            const safeName = String(it.product_name || 'Item')
-              .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const safeName = esc(it.product_name || 'Item');
+            const imgUrl = productImages[it.product_id] || '';
             const linePaise = Number(it.total_paise) || (Number(it.unit_price_paise) * Number(it.quantity));
-            return `<div style="display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid rgba(185,177,163,0.4);">
-              <span>${safeName} × ${Number(it.quantity)}</span>
-              <strong>${formatINR(linePaise)}</strong>
+            const c = it.customization && typeof it.customization === 'object' ? it.customization : null;
+            const customParts = c
+              ? [c.material, c.frame, c.size ? `${c.size} in` : '', c.canvasType].filter(Boolean)
+              : [];
+            const customLine = customParts.length
+              ? `<div style="font-size:11.5px;color:#625D54;margin-top:2px;">${esc(customParts.join(' · '))}</div>`
+              : '';
+            const imgHtml = imgUrl
+              ? `<img src="${esc(imgUrl)}" alt="${safeName}" style="width:54px;height:54px;object-fit:cover;border-radius:6px;flex-shrink:0;border:1px solid rgba(22,20,16,0.12);" />`
+              : '';
+            return `<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(185,177,163,0.45);">
+              ${imgHtml}
+              <div style="flex:1;min-width:0;">
+                <a href="product.html?id=${encodeURIComponent(it.product_id || '')}" style="font-weight:600;color:#16273B;text-decoration:none;">${safeName}</a>
+                <div style="font-size:12px;color:#4A443B;">Qty: ${Number(it.quantity)} × ${formatINR(it.unit_price_paise)}</div>
+                ${customLine}
+              </div>
+              <strong style="white-space:nowrap;">${formatINR(linePaise)}</strong>
             </div>`;
           }).join('');
-          itemsBox.innerHTML = `<div style="font-weight:600;margin-bottom:6px;">Items</div>${rows}`;
+          itemsBox.innerHTML = `<div style="font-weight:600;margin-bottom:6px;color:#16273B;">Purchased Items</div>${rows}`;
           itemsBox.hidden = false;
         }
       } catch (err) {

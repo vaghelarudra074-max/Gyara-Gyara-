@@ -46,24 +46,43 @@
     });
   }
 
+  function normalizePhone(input) {
+    const cleaned = String(input || '').trim().replace(/[\s\-()]/g, '');
+    return cleaned.startsWith('+') ? cleaned : `+91${cleaned}`;
+  }
+
+  function isPhoneIdentifier(input) {
+    const cleaned = String(input || '').trim();
+    return !cleaned.includes('@') && /^\+?[\d\s\-()]{8,15}$/.test(cleaned);
+  }
+
   async function signUp({ fullName, email, password }) {
-    const { data, error } = await getSB().auth.signUp({
-      email: email.trim(),
-      password,
-      options: {
-        data: { full_name: fullName.trim() },
-        emailRedirectTo: getRedirectURL(),
-      },
-    });
+    const identifier = String(email || '').trim();
+    const payload = isPhoneIdentifier(identifier)
+      ? {
+          phone: normalizePhone(identifier),
+          password,
+          options: { data: { full_name: fullName.trim() } },
+        }
+      : {
+          email: identifier,
+          password,
+          options: {
+            data: { full_name: fullName.trim() },
+            emailRedirectTo: getRedirectURL(),
+          },
+        };
+    const { data, error } = await getSB().auth.signUp(payload);
     if (error) throw error;
     return data;
   }
 
   async function signIn({ email, password }) {
-    const { data, error } = await getSB().auth.signInWithPassword({
-      email: email.trim(),
-      password,
-    });
+    const identifier = String(email || '').trim();
+    const payload = isPhoneIdentifier(identifier)
+      ? { phone: normalizePhone(identifier), password }
+      : { email: identifier, password };
+    const { data, error } = await getSB().auth.signInWithPassword(payload);
     if (error) throw error;
     return data;
   }
@@ -77,6 +96,26 @@
           prompt: 'select_account',
         },
       },
+    });
+    if (error) throw error;
+    return data;
+  }
+
+  async function signInWithPhoneOtp(phone) {
+    const cleaned = String(phone || '').trim().replace(/\s+/g, '');
+    const normalized = cleaned.startsWith('+') ? cleaned : `+91${cleaned}`;
+    const { data, error } = await getSB().auth.signInWithOtp({ phone: normalized });
+    if (error) throw error;
+    return { data, phone: normalized };
+  }
+
+  async function verifyPhoneOtp(phone, token) {
+    const cleaned = String(phone || '').trim().replace(/\s+/g, '');
+    const normalized = cleaned.startsWith('+') ? cleaned : `+91${cleaned}`;
+    const { data, error } = await getSB().auth.verifyOtp({
+      phone: normalized,
+      token: String(token || '').trim(),
+      type: 'sms',
     });
     if (error) throw error;
     return data;
@@ -158,6 +197,8 @@
     signUp,
     signIn,
     signInWithGoogle,
+    signInWithPhoneOtp,
+    verifyPhoneOtp,
     resendVerification,
     signOut,
     resetPassword,

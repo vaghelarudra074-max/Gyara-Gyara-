@@ -551,4 +551,9 @@
   }
 
   loadFeatured();
+
+  // Open login modal automatically when redirected with ?login=1 (e.g. from Checkout)
+  if (new URLSearchParams(window.location.search).get('login') === '1' && typeof openLayer === 'function') {
+    setTimeout(() => openLayer('loginModal'), 120);
+  }
 })();

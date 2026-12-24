@@ -1571,6 +1571,29 @@ a {
   }
 }
 
+/* Login modal — darker, crisp readable text */
+.modal-card--login .modal-subtitle,
+.modal-card--login p,
+.modal-card--login a,
+.modal-card--login button:not(.btn-primary-navy):not(.drawer-close) {
+  color: #161410;
+}
+
+#loginModal input,
+.modal-card--login input {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  color: #11100D !important;
+  font-variant-numeric: lining-nums;
+}
+
+#loginModal input::placeholder,
+.modal-card--login input::placeholder {
+  color: #4A443B !important;
+  font-weight: 400 !important;
+}
+
 @media (max-width: 480px) {
   .insta-grid {
     gap: 6px;

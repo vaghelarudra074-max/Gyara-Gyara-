@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Edit Profile — GYARA GYARA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -133,8 +134,9 @@
       <div class="prof-panel" id="tab-orders" hidden>
         <div class="prof-card">
           <h2 class="prof-card__label">RECENT ORDERS</h2>
-          <p class="prof-muted">No orders placed yet. Once you place an order, it will appear here.</p>
-          <a href="shop.html" class="btn-save" style="display:inline-flex;align-items:center;margin-top:16px">Browse Catalog</a>
+          <div id="ordersListContainer">
+            <p class="prof-muted">Loading your orders…</p>
+          </div>
         </div>
       </div>
 
@@ -142,7 +144,8 @@
       <div class="prof-panel" id="tab-saved" hidden>
         <div class="prof-card">
           <h2 class="prof-card__label">WISHLIST</h2>
-          <p class="prof-muted" id="savedCountNote">You have 0 saved items.</p>
+          <p class="prof-muted" id="savedCountNote">Loading your saved items…</p>
+          <div id="savedItemsList" style="margin-top:14px;"></div>
           <a href="wishlist.html" class="btn-save" style="display:inline-flex;align-items:center;margin-top:16px">Open Full Wishlist</a>
         </div>
       </div>
@@ -546,6 +549,192 @@
           window.location.href = 'index.html';
         }
       })();
+    })();
+  </script>
+  <script>
+    (function () {
+      const container = document.getElementById('ordersListContainer');
+      if (!container) return;
+
+      const esc = (s) => String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const fmtINR = (paise) => '₹' + ((Number(paise) || 0) / 100).toLocaleString('en-IN');
+
+      async function loadOrderHistory() {
+        const db = window.GyaraDB;
+        const auth = window.GyaraAuth;
+        if (!db || !auth) return;
+
+        container.innerHTML = '<p class="prof-muted">Loading your orders…</p>';
+        try {
+          const user = await auth.getUser();
+          if (!user) {
+            container.innerHTML = '<p class="prof-muted">Please sign in to view your order history.</p>';
+            return;
+          }
+
+          const sb = db.getClient();
+          const { data: orders, error } = await sb
+            .from('orders')
+            .select('id, total_paise, payment_status, order_status, is_test, paid_at, created_at')
+            .eq('user_id', user.id)
+            .order('created_at', { ascending: false });
+
+          if (error) {
+            container.innerHTML = '<p class="prof-muted" style="color:#9B2C2C;">Unable to load orders right now. Please refresh to retry.</p>';
+            return;
+          }
+
+          if (!orders || orders.length === 0) {
+            container.innerHTML = `
+              <p class="prof-muted">No orders placed yet. Once you place an order, it will appear here.</p>
+              <a href="shop.html" class="btn-save" style="display:inline-flex;align-items:center;margin-top:16px">Browse Catalog</a>
+            `;
+            return;
+          }
+
+          const orderIds = orders.map((o) => o.id);
+          const { data: items } = await sb
+            .from('order_items')
+            .select('order_id, product_name, quantity, unit_price_paise, total_paise')
+            .in('order_id', orderIds);
+
+          const itemsByOrder = {};
+          (items || []).forEach((it) => {
+            if (!itemsByOrder[it.order_id]) itemsByOrder[it.order_id] = [];
+            itemsByOrder[it.order_id].push(it);
+          });
+
+          container.innerHTML = orders.map((o) => {
+            const list = itemsByOrder[o.id] || [];
+            const dateStr = new Date(o.paid_at || o.created_at).toLocaleString('en-IN');
+            const isPaid = o.payment_status === 'paid' && o.order_status === 'confirmed';
+            const badgeBg = isPaid ? '#F0FFF4' : '#FFF8E6';
+            const badgeColor = isPaid ? '#1E6045' : '#744210';
+            const badgeBorder = isPaid ? '#9AE6B4' : '#D69E2E';
+
+            const itemsHtml = list.length
+              ? list.map((it) => {
+                  const line = Number(it.total_paise) || (Number(it.unit_price_paise) * Number(it.quantity));
+                  return `<div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:4px 0;color:#24211B;">
+                    <span>${esc(it.product_name)} × ${Number(it.quantity)}</span>
+                    <strong>${fmtINR(line)}</strong>
+                  </div>`;
+                }).join('')
+              : '<div style="font-size:13px;color:#625D54;">Order items recorded</div>';
+
+            const actionHtml = (isPaid && o.is_test)
+              ? `<a href="order-success.html?order_id=${encodeURIComponent(o.id)}" class="btn-cancel" style="display:inline-flex;align-items:center;height:34px;padding:0 14px;font-size:12px;">View Details</a>`
+              : '';
+
+            return `
+              <div style="border:1px solid rgba(22,20,16,0.14);border-radius:8px;padding:14px 16px;margin-bottom:14px;background:#FCF6E8;overflow-wrap:anywhere;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;border-bottom:1px solid rgba(22,20,16,0.1);padding-bottom:8px;margin-bottom:8px;">
+                  <div>
+                    <div style="font-family:'Poppins',sans-serif;font-size:12px;color:#625D54;">Order ID: <strong style="color:#161410;">${esc(o.id)}</strong></div>
+                    <div style="font-family:'Poppins',sans-serif;font-size:11.5px;color:#7A7368;">${esc(dateStr)}</div>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    ${o.is_test ? '<span style="font-family:Poppins,sans-serif;font-size:10px;font-weight:600;padding:3px 8px;border-radius:999px;background:#FFF3CD;border:1px solid #B7791F;color:#744210;">TEST ORDER</span>' : ''}
+                    <span style="font-family:Poppins,sans-serif;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:${badgeBg};border:1px solid ${badgeBorder};color:${badgeColor};text-transform:capitalize;">${esc(o.payment_status)} / ${esc(o.order_status)}</span>
+                  </div>
+                </div>
+                <div style="margin-bottom:10px;">${itemsHtml}</div>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(22,20,16,0.1);padding-top:8px;">
+                  <div style="font-family:'Poppins',sans-serif;font-size:14px;">Total: <strong>${fmtINR(o.total_paise)}</strong></div>
+                  ${actionHtml}
+                </div>
+              </div>
+            `;
+          }).join('');
+        } catch {
+          container.innerHTML = '<p class="prof-muted" style="color:#9B2C2C;">Unable to load orders right now.</p>';
+        }
+      }
+
+      // Load when page initializes and remember last active tab across browser Back navigation
+      const ordersTabBtn = document.querySelector('[data-tab="orders"]');
+      if (ordersTabBtn) ordersTabBtn.addEventListener('click', loadOrderHistory);
+
+      async function loadSavedWishlistItems() {
+        const noteEl = document.getElementById('savedCountNote');
+        const listEl = document.getElementById('savedItemsList');
+        const db = window.GyaraDB;
+        const auth = window.GyaraAuth;
+        const store = window.GyaraStore;
+        if (!noteEl || !listEl || !db || !auth || !store) return;
+
+        try {
+          if (db.fetchActiveProducts) await db.fetchActiveProducts();
+          const user = await auth.getUser();
+          if (user) await store.syncFromCloud(user.id);
+
+          const ids = store.getWishlist();
+          noteEl.textContent = `You have ${ids.length} saved item${ids.length === 1 ? '' : 's'}.`;
+
+          if (ids.length === 0) {
+            listEl.innerHTML = '';
+            return;
+          }
+
+          listEl.innerHTML = ids.map((id) => {
+            const p = window.GyaraCatalog ? window.GyaraCatalog.getProductById(id) : null;
+            if (!p) return '';
+            const safeName = esc(p.name || 'Product');
+            const imgHtml = p.image
+              ? `<img src="${esc(p.image)}" alt="${safeName}" style="width:58px;height:58px;object-fit:cover;border-radius:6px;flex-shrink:0;border:1px solid rgba(22,20,16,0.12);" />`
+              : '';
+            return `
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(22,20,16,0.1);">
+                ${imgHtml}
+                <div style="flex:1;min-width:0;">
+                  <a href="product.html?id=${encodeURIComponent(p.id)}" style="font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;font-weight:600;color:#16273B;text-decoration:none;display:block;">${safeName}</a>
+                  <span style="font-family:'Poppins',sans-serif;font-size:13px;color:#4A443B;">${store.formatINR(p.price)}</span>
+                </div>
+                <button type="button" class="btn-cancel" data-unsave-id="${esc(p.id)}" style="height:34px;padding:0 12px;font-size:12px;">Remove</button>
+              </div>
+            `;
+          }).join('');
+
+          listEl.querySelectorAll('[data-unsave-id]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              store.removeFromWishlist(btn.dataset.unsaveId);
+              loadSavedWishlistItems();
+            });
+          });
+        } catch {
+          noteEl.textContent = 'Unable to load saved items right now.';
+        }
+      }
+
+      const savedTabBtn = document.querySelector('[data-tab="saved"]');
+      if (savedTabBtn) savedTabBtn.addEventListener('click', loadSavedWishlistItems);
+      window.addEventListener('gyara:store-updated', loadSavedWishlistItems);
+
+      document.querySelectorAll('.prof-tab[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          try { sessionStorage.setItem('gyara_profile_tab', btn.dataset.tab); } catch {}
+        });
+      });
+
+      function restoreProfileTab() {
+        loadOrderHistory();
+        loadSavedWishlistItems();
+        let targetTab = new URLSearchParams(window.location.search).get('tab');
+        if (!targetTab) {
+          try { targetTab = sessionStorage.getItem('gyara_profile_tab'); } catch {}
+        }
+        if (targetTab) {
+          const btn = document.querySelector(`.prof-tab[data-tab="${targetTab}"]`);
+          if (btn) btn.click();
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', restoreProfileTab);
+      } else {
+        restoreProfileTab();
+      }
     })();
   </script>
   <script src="navigation.js"></script>

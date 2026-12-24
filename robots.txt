@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /profile.html
+Disallow: /checkout.html
+Disallow: /order-success.html
+Disallow: /cart.html
+Disallow: /wishlist.html
+
+Sitemap: https://gyara-gyara.vercel.app/sitemap.xml

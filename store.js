@@ -6,11 +6,72 @@
    ========================================================================== */
 
 (function (global) {
+  const MAX_PRODUCT_QUANTITY = 10;
+
   const KEYS = {
     cart: 'gyara_cart_v1',
     wishlist: 'gyara_wishlist_v1',
     profile: 'gyara_profile_v1',
   };
+
+  function getProductQtyInCart(productId, cartItems) {
+    const list = Array.isArray(cartItems) ? cartItems : getCart();
+    return list
+      .filter((i) => String(i.id) === String(productId))
+      .reduce((sum, i) => sum + (Number(i.qty) || 0), 0);
+  }
+
+  function getEffectiveLimit(availableStock) {
+    const stock = Number.isFinite(Number(availableStock)) ? Math.max(0, Math.floor(Number(availableStock))) : MAX_PRODUCT_QUANTITY;
+    return Math.min(stock, MAX_PRODUCT_QUANTITY);
+  }
+
+  function showStockWarningPopup(title, message) {
+    const existing = document.getElementById('gyaraStockPopup');
+    if (existing) existing.remove();
+
+    const popup = document.createElement('div');
+    popup.id = 'gyaraStockPopup';
+    popup.setAttribute('role', 'alertdialog');
+    popup.setAttribute('aria-live', 'assertive');
+    popup.style.cssText = [
+      'position:fixed', 'top:20px', 'right:20px', 'z-index:9999',
+      'max-width:360px', 'width:calc(100vw - 32px)',
+      'background:#FCF6E8', 'color:#16273B',
+      'border:1.5px solid #B7791F', 'border-radius:10px',
+      'box-shadow:0 12px 28px rgba(22,39,59,0.18)',
+      'padding:14px 16px', 'font-family:Poppins,sans-serif',
+      'display:flex', 'gap:12px', 'align-items:flex-start',
+    ].join(';');
+
+    const icon = document.createElement('div');
+    icon.textContent = '!';
+    icon.style.cssText = 'width:26px;height:26px;border-radius:50%;background:#FFF3CD;border:1px solid #B7791F;color:#744210;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;';
+
+    const body = document.createElement('div');
+    body.style.cssText = 'flex:1;min-width:0;';
+    const h = document.createElement('div');
+    h.textContent = title;
+    h.style.cssText = 'font-size:13.5px;font-weight:600;margin-bottom:2px;color:#16273B;';
+    const p = document.createElement('div');
+    p.textContent = message;
+    p.style.cssText = 'font-size:12.5px;line-height:1.45;color:#4A443B;';
+    body.appendChild(h);
+    body.appendChild(p);
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.innerHTML = '&times;';
+    closeBtn.setAttribute('aria-label', 'Close warning');
+    closeBtn.style.cssText = 'background:none;border:none;font-size:20px;line-height:1;color:#625D54;cursor:pointer;padding:0 2px;';
+    closeBtn.addEventListener('click', () => popup.remove());
+
+    popup.appendChild(icon);
+    popup.appendChild(body);
+    popup.appendChild(closeBtn);
+    document.body.appendChild(popup);
+    setTimeout(() => { if (popup.parentNode) popup.remove(); }, 4500);
+  }
 
   let cloudCart = null;      // null when guest, array when authenticated
   let cloudWishlist = null;  // null when guest, array when authenticated
@@ -274,6 +335,36 @@
     if (!product) return null;
 
     const cleanQty = Math.max(1, parseInt(qty, 10) || 1);
+    const availableStock = Number.isFinite(Number(product.stock)) ? Math.max(0, Math.floor(Number(product.stock))) : MAX_PRODUCT_QUANTITY;
+    if (availableStock <= 0) {
+      showStockWarningPopup('Out of Stock', 'Unfortunately, this product is currently out of stock.');
+      return null;
+    }
+
+    const effectiveLimit = getEffectiveLimit(availableStock);
+    const currentCart = [...getCart()];
+    const alreadyInCart = getProductQtyInCart(product.id, currentCart);
+
+    if (alreadyInCart + cleanQty > effectiveLimit) {
+      const remaining = Math.max(0, effectiveLimit - alreadyInCart);
+      if (effectiveLimit < MAX_PRODUCT_QUANTITY && alreadyInCart + cleanQty > availableStock) {
+        showStockWarningPopup(
+          'Limited Stock',
+          remaining > 0
+            ? `Only ${availableStock} units of this product are available. You already have ${alreadyInCart} in your cart and can add ${remaining} more.`
+            : `Only ${availableStock} units of this product are currently available.`
+        );
+      } else {
+        showStockWarningPopup(
+          'Purchase Limit Reached',
+          remaining > 0
+            ? `You already have ${alreadyInCart} units in your cart. You can add only ${remaining} more (max ${MAX_PRODUCT_QUANTITY} per product).`
+            : `You can purchase a maximum of ${MAX_PRODUCT_QUANTITY} units of this product.`
+        );
+      }
+      return null;
+    }
+
     const cleanCustom = global.GyaraCatalog.isCanvasProduct(product)
       ? normalizeCustomization(customization)
       : null;
@@ -283,7 +374,7 @@
       : { basePrice: product.price, extraCharge: 0, unitPrice: product.price };
 
     const cartKey = buildCartKey(product.id, cleanCustom);
-    const cart = [...getCart()];
+    const cart = currentCart;
     const existing = cart.find((item) => item.cartKey === cartKey);
 
     if (existing) {
@@ -374,6 +465,24 @@
         sb.from('cart_items').delete().eq('id', target.dbId).eq('user_id', activeUserId).then(() => {});
       }
       return filtered;
+    }
+
+    if (Number(delta) > 0) {
+      const product = global.GyaraCatalog ? global.GyaraCatalog.getProductById(target.id) : null;
+      const availableStock = product && Number.isFinite(Number(product.stock))
+        ? Math.max(0, Math.floor(Number(product.stock)))
+        : MAX_PRODUCT_QUANTITY;
+      const effectiveLimit = getEffectiveLimit(availableStock);
+      const otherQty = getProductQtyInCart(target.id, cart) - target.qty;
+
+      if (otherQty + nextQty > effectiveLimit) {
+        if (effectiveLimit < MAX_PRODUCT_QUANTITY) {
+          showStockWarningPopup('Limited Stock', `Only ${availableStock} units of this product are currently available.`);
+        } else {
+          showStockWarningPopup('Purchase Limit Reached', `You can purchase a maximum of ${MAX_PRODUCT_QUANTITY} units of this product.`);
+        }
+        return cart;
+      }
     }
 
     target.qty = nextQty;
@@ -499,11 +608,15 @@
   }
 
   global.GyaraStore = {
+    MAX_PRODUCT_QUANTITY,
     KEYS,
     safeReadJSON,
     safeWriteJSON,
     formatINR,
     buildCartKey,
+    getProductQtyInCart,
+    getEffectiveLimit,
+    showStockWarningPopup,
     getCart,
     saveCart,
     addToCart,

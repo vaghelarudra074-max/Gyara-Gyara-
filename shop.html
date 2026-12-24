@@ -251,11 +251,11 @@
                 <a href="product.html?id=${encodeURIComponent(p.id)}" class="cat-name">${p.name}</a>
                 <p class="cat-price">${store.formatINR(p.price)}</p>
                 <div class="cat-actions">
-                  <button class="cat-add-btn" data-add="${p.id}">ADD TO CART</button>
+                  <button class="cat-add-btn" data-add="${p.id}" ${(Math.max(0, store.getEffectiveLimit(p.stock) - store.getProductQtyInCart(p.id)) === 0) ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''}>${Number(p.stock) <= 0 ? 'OUT OF STOCK' : 'ADD TO CART'}</button>
                   <div class="cat-stepper">
-                    <button type="button" data-qty-id="${p.id}" data-delta="-1" aria-label="Decrease">−</button>
+                    <button type="button" data-qty-id="${p.id}" data-delta="-1" aria-label="Decrease" ${(quantities[p.id] || 1) <= 1 ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''}>−</button>
                     <span data-qty-display="${p.id}">${quantities[p.id]}</span>
-                    <button type="button" data-qty-id="${p.id}" data-delta="1" aria-label="Increase">+</button>
+                    <button type="button" data-qty-id="${p.id}" data-delta="1" aria-label="Increase" ${(quantities[p.id] || 1) >= Math.max(1, Math.max(0, store.getEffectiveLimit(p.stock) - store.getProductQtyInCart(p.id))) ? 'style="opacity:0.4;cursor:not-allowed;" aria-disabled="true"' : ''}>+</button>
                   </div>
                 </div>
               </div>
@@ -293,18 +293,83 @@
             wish.classList.toggle('active', res.added);
             store.showToast(res.added ? 'Saved to wishlist' : 'Removed from wishlist');
           } else if (qtyBtn) {
+            if (qtyBtn.disabled) return;
             const id = qtyBtn.dataset.qtyId;
-            const next = Math.max(1, (quantities[id] || 1) + Number(qtyBtn.dataset.delta));
+            const product = catalogAPI.getProductById(id);
+            const remaining = product
+              ? Math.max(0, store.getEffectiveLimit(product.stock) - store.getProductQtyInCart(id))
+              : store.MAX_PRODUCT_QUANTITY;
+            const maxAllowed = Math.max(1, remaining);
+            const current = quantities[id] || 1;
+            const next = Math.min(maxAllowed, Math.max(1, current + Number(qtyBtn.dataset.delta)));
             quantities[id] = next;
+
             const span = grid.querySelector(`[data-qty-display="${id}"]`);
             if (span) span.textContent = String(next);
+            const decBtn = grid.querySelector(`[data-qty-id="${id}"][data-delta="-1"]`);
+            const incBtn = grid.querySelector(`[data-qty-id="${id}"][data-delta="1"]`);
+            if (decBtn) {
+              decBtn.disabled = next <= 1;
+              decBtn.style.opacity = next <= 1 ? '0.4' : '';
+              decBtn.style.cursor = next <= 1 ? 'not-allowed' : '';
+            }
+            if (incBtn) {
+              const atMax = next >= remaining;
+              incBtn.setAttribute('aria-disabled', atMax ? 'true' : 'false');
+              incBtn.style.opacity = atMax ? '0.4' : '';
+              incBtn.style.cursor = atMax ? 'not-allowed' : '';
+            }
+
+            if (Number(qtyBtn.dataset.delta) > 0 && current >= remaining && remaining >= 0) {
+              const effLimit = product ? store.getEffectiveLimit(product.stock) : store.MAX_PRODUCT_QUANTITY;
+              if (product && Number(product.stock) <= 0) {
+                store.showStockWarningPopup('Out of Stock', `${product.name} is currently out of stock.`);
+              } else if (product && effLimit < store.MAX_PRODUCT_QUANTITY) {
+                const inCart = store.getProductQtyInCart(id);
+                store.showStockWarningPopup(
+                  'Limited Stock',
+                  inCart > 0
+                    ? `You already have ${inCart} units in your cart. Only ${remaining} more unit${remaining === 1 ? '' : 's'} of ${product.name} are available.`
+                    : `Sorry! Only ${product.stock} units of ${product.name} are currently available in stock.`
+                );
+              } else {
+                store.showStockWarningPopup(
+                  'Purchase Limit Reached',
+                  `You can purchase a maximum of ${store.MAX_PRODUCT_QUANTITY} units of this product.`
+                );
+              }
+            }
           } else if (add) {
+            if (add.disabled) return;
             const id = add.dataset.add;
             const qty = quantities[id] || 1;
             const product = catalogAPI.getProductById(id);
             if (product) {
-              store.addToCart(id, qty);
-              store.showToast(`${qty} × ${product.name} added to cart`);
+              const res = store.addToCart(id, qty);
+              if (res) {
+                store.showToast(`${qty} × ${product.name} added to cart`);
+                const remaining = Math.max(0, store.getEffectiveLimit(product.stock) - store.getProductQtyInCart(id));
+                quantities[id] = remaining > 0 ? Math.min(qty, remaining) : 1;
+                const span = grid.querySelector(`[data-qty-display="${id}"]`);
+                if (span) span.textContent = String(quantities[id]);
+                const incBtn = grid.querySelector(`[data-qty-id="${id}"][data-delta="1"]`);
+                const decBtn = grid.querySelector(`[data-qty-id="${id}"][data-delta="-1"]`);
+                if (decBtn) {
+                  decBtn.disabled = quantities[id] <= 1;
+                  decBtn.style.opacity = quantities[id] <= 1 ? '0.4' : '';
+                  decBtn.style.cursor = quantities[id] <= 1 ? 'not-allowed' : '';
+                }
+                if (incBtn) {
+                  incBtn.disabled = remaining === 0 || quantities[id] >= remaining;
+                  incBtn.style.opacity = incBtn.disabled ? '0.4' : '';
+                  incBtn.style.cursor = incBtn.disabled ? 'not-allowed' : '';
+                }
+                if (remaining === 0) {
+                  add.disabled = true;
+                  add.style.opacity = '0.5';
+                  add.style.cursor = 'not-allowed';
+                }
+              }
             }
           }
         });
@@ -349,6 +414,25 @@
       syncActiveTab();
       renderGrid();
       store.updateHeaderBadges();
+
+      // Hydrate live product stock from Supabase & sync cloud cart
+      (async () => {
+        try {
+          if (window.GyaraDB && typeof window.GyaraDB.fetchActiveProducts === 'function') {
+            await window.GyaraDB.fetchActiveProducts(true);
+          }
+          if (window.GyaraAuth && typeof window.GyaraAuth.getSession === 'function') {
+            const session = await window.GyaraAuth.getSession();
+            if (session && session.user) {
+              await store.syncFromCloud(session.user.id);
+            }
+          }
+          renderGrid();
+          store.updateHeaderBadges();
+        } catch (err) {
+          console.error('Shop live stock load failed:', err);
+        }
+      })();
     })();
   </script>
   <script src="navigation.js"></script>
